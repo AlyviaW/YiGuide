@@ -1,0 +1,50 @@
+[
+  {
+    "id": "beginner_seal",
+    "name": "Beginner Seal",
+    "description": "Saved your first hexagram to the journal",
+    "icon": "🌱",
+    "category": "journal",
+    "requirement": "Save first journal entry"
+  },
+  {
+    "id": "seeker_seal",
+    "name": "Seeker Seal", 
+    "description": "Completed your first quiz",
+    "icon": "🔍",
+    "category": "quiz",
+    "requirement": "Complete first quiz"
+  },
+  {
+    "id": "explorer_seal",
+    "name": "Explorer Seal",
+    "description": "Viewed 10+ hexagrams in the library",
+    "icon": "🗺️",
+    "category": "explore",
+    "requirement": "View 10+ hexagrams in explore mode"
+  },
+  {
+    "id": "scholar_seal",
+    "name": "Scholar Seal",
+    "description": "Completed 5 quizzes successfully",
+    "icon": "📚",
+    "category": "quiz",
+    "requirement": "Complete 5 quizzes"
+  },
+  {
+    "id": "wisdom_keeper_seal",
+    "name": "Wisdom Keeper Seal",
+    "description": "Maintained a 7-day journal streak",
+    "icon": "🏛️",
+    "category": "journal",
+    "requirement": "Journal entries for 7 consecutive days"
+  },
+  {
+    "id": "master_seal",
+    "name": "Master Seal",
+    "description": "Explored all 64 hexagrams",
+    "icon": "👑",
+    "category": "explore",
+    "requirement": "View all 64 hexagrams"
+  }
+]

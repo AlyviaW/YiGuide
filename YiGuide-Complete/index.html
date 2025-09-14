@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YiGuide - I-Ching Wisdom</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/framer-motion@10/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'yin': '#1a1a1a',
+                        'yang': '#f8f8f8',
+                    },
+                    fontFamily: {
+                        'serif': ['Georgia', 'Times New Roman', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at 30% 30%, #1a1a1a 0%, #4a4a4a 25%, #8a8a8a 50%, #d4d4d4 75%, #f8f8f8 100%);
+            background-attachment: fixed;
+            font-family: Georgia, 'Times New Roman', serif;
+            color: white;
+        }
+        
+        .scroll-frame {
+            border-radius: 1rem;
+            padding: 0.25rem;
+            background: linear-gradient(45deg, #8b7355, #d4af37, #8b7355);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .scroll-inner {
+            background: linear-gradient(to bottom right, #fef7cd, #f5f5f4);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1), inset 0 0 0 1px rgba(255,255,255,0.3);
+            border: 1px solid rgba(139, 115, 85, 0.2);
+            color: #374151;
+        }
+
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+
+        .taiji-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            z-index: 9999 !important;
+        }
+
+        .floating-clouds {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.03;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(20px) translateY(-10px); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(-15px) translateY(8px); }
+        }
+
+        .cloud1 { animation: float1 20s ease-in-out infinite; }
+        .cloud2 { animation: float2 25s ease-in-out infinite 5s; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- Floating Clouds Background -->
+    <div class="floating-clouds">
+        <svg class="cloud1 absolute top-20 left-10 w-32 h-20" viewBox="0 0 100 60">
+            <path d="M20,40 Q10,30 20,20 Q30,10 40,20 Q50,5 60,20 Q70,10 80,20 Q90,30 80,40 Q85,50 75,50 L25,50 Q15,50 20,40 Z" fill="currentColor" class="text-white"/>
+        </svg>
+        <svg class="cloud2 absolute top-32 right-16 w-24 h-16" viewBox="0 0 100 60">
+            <path d="M20,40 Q10,30 20,20 Q30,10 40,20 Q50,5 60,20 Q70,10 80,20 Q90,30 80,40 Q85,50 75,50 L25,50 Q15,50 20,40 Z" fill="currentColor" class="text-white"/>
+        </svg>
+        <svg class="cloud1 absolute bottom-32 left-20 w-28 h-18" viewBox="0 0 100 60">
+            <path d="M20,40 Q10,30 20,20 Q30,10 40,20 Q50,5 60,20 Q70,10 80,20 Q90,30 80,40 Q85,50 75,50 L25,50 Q15,50 20,40 Z" fill="currentColor" class="text-white"/>
+        </svg>
+    </div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { motion, AnimatePresence } = Motion;
+
+        // Complete 64 I-Ching hexagrams dataset
+        const hexagrams = [
+            { id: 1, name_zh: "乾", name_pinyin: "Qián", name_en: "The Creative", trigram_upper: "☰", trigram_lower: "☰", modern_explainer: "Pure creative energy and leadership potential.", study_advice: ["Take initiative in learning", "Set ambitious goals"], life_advice: ["Step into leadership roles", "Start new projects"], psychology_advice: ["Embrace leadership qualities", "Build confidence"], entrepreneurship_advice: ["Launch business ideas", "Take calculated risks"], quiz: { question: "How to apply creative force wisely?", type: "open", reference_answer: "Balance action with reflection." } },
+            { id: 2, name_zh: "坤", name_pinyin: "Kūn", name_en: "The Receptive", trigram_upper: "☷", trigram_lower: "☷", modern_explainer: "Pure receptive energy and nurturing wisdom.", study_advice: ["Practice active listening", "Create supportive environments"], life_advice: ["Cultivate patience", "Support others' growth"], psychology_advice: ["Develop emotional intelligence", "Practice mindfulness"], entrepreneurship_advice: ["Build customer relationships", "Listen to market needs"], quiz: { question: "What is the key principle?", type: "multiple_choice", options: ["Aggressive action", "Patient receptivity", "Avoiding responsibility", "Constant competition"], correct_answer: 1, reference_answer: "Patient receptivity and supportive action." } },
+            { id: 3, name_zh: "屯", name_pinyin: "Zhūn", name_en: "Difficulty at Beginning", trigram_upper: "☵", trigram_lower: "☳", modern_explainer: "Initial challenges containing seeds of success.", study_advice: ["Expect initial difficulty", "Break into smaller pieces"], life_advice: ["Persist through setbacks", "Build support systems"], psychology_advice: ["Embrace challenges as growth", "Develop resilience"], entrepreneurship_advice: ["Prepare for challenges", "Focus systematically"], quiz: { question: "How to handle initial difficulties?", type: "multiple_choice", options: ["Give up immediately", "Rush forward", "Practice patience", "Wait for others"], correct_answer: 2, reference_answer: "Practice patience and persistent effort." } },
+            { id: 4, name_zh: "蒙", name_pinyin: "Méng", name_en: "Youthful Folly", trigram_upper: "☶", trigram_lower: "☵", modern_explainer: "Learning with humility and seeking guidance.", study_advice: ["Embrace beginner status", "Seek mentors"], life_advice: ["Approach with curiosity", "Admit mistakes"], psychology_advice: ["Maintain beginner's mind", "Practice humility"], entrepreneurship_advice: ["Learn from experienced mentors", "Research thoroughly"], quiz: { question: "What does youthful folly teach?", type: "open", reference_answer: "The importance of humility in learning." } },
+            { id: 5, name_zh: "需", name_pinyin: "Xū", name_en: "Waiting", trigram_upper: "☵", trigram_lower: "☰", modern_explainer: "Strategic patience and preparation.", study_advice: ["Use waiting to review", "Prepare thoroughly"], life_advice: ["Use waiting for growth", "Trust timing"], psychology_advice: ["Practice patience", "Stay present"], entrepreneurship_advice: ["Prepare during waiting", "Time market entry"], quiz: { question: "How to wait strategically?", type: "open", reference_answer: "Use waiting time for preparation and strengthening." } },
+            { id: 6, name_zh: "訟", name_pinyin: "Sòng", name_en: "Conflict", trigram_upper: "☰", trigram_lower: "☵", modern_explainer: "Wise resolution of disputes.", study_advice: ["Address conflicts diplomatically", "Seek mediation"], life_advice: ["Choose battles wisely", "Seek win-win"], psychology_advice: ["Practice conflict resolution", "Stay calm"], entrepreneurship_advice: ["Handle disputes professionally", "Protect reputation"], quiz: { question: "Best approach to conflict?", type: "multiple_choice", options: ["Avoid completely", "Dominate others", "Seek wise resolution", "Escalate always"], correct_answer: 2, reference_answer: "Seek wise resolution with integrity." } },
+            { id: 7, name_zh: "師", name_pinyin: "Shī", name_en: "The Army", trigram_upper: "☷", trigram_lower: "☵", modern_explainer: "Organized effort and discipline.", study_advice: ["Organize study groups", "Develop discipline"], life_advice: ["Build effective teams", "Take responsibility"], psychology_advice: ["Develop leadership skills", "Practice discipline"], entrepreneurship_advice: ["Build strong teams", "Systematic approaches"], quiz: { question: "What does The Army represent?", type: "open", reference_answer: "Organized collective effort under wise leadership." } },
+            { id: 8, name_zh: "比", name_pinyin: "Bǐ", name_en: "Holding Together", trigram_upper: "☵", trigram_lower: "☷", modern_explainer: "Unity and mutual support.", study_advice: ["Form study partnerships", "Share knowledge"], life_advice: ["Cultivate genuine friendships", "Offer support"], psychology_advice: ["Build meaningful connections", "Practice empathy"], entrepreneurship_advice: ["Create strategic alliances", "Build networks"], quiz: { question: "Key to holding together?", type: "open", reference_answer: "Genuine cooperation and mutual support." } },
+            { id: 9, name_zh: "小畜", name_pinyin: "Xiǎo Chù", name_en: "Small Taming", trigram_upper: "☴", trigram_lower: "☰", modern_explainer: "Gentle but persistent influence.", study_advice: ["Make consistent efforts", "Focus on gradual improvement"], life_advice: ["Influence through example", "Make small improvements"], psychology_advice: ["Practice gentle persistence", "Small daily changes"], entrepreneurship_advice: ["Incremental improvements", "Steady progress"], quiz: { question: "Power of small actions?", type: "open", reference_answer: "Consistent small efforts create lasting change." } },
+            { id: 10, name_zh: "履", name_pinyin: "Lǚ", name_en: "Treading", trigram_upper: "☰", trigram_lower: "☱", modern_explainer: "Careful conduct in delicate situations.", study_advice: ["Show proper respect", "Navigate carefully"], life_advice: ["Conduct with integrity", "Show appropriate respect"], psychology_advice: ["Practice mindful behavior", "Respect boundaries"], entrepreneurship_advice: ["Navigate business relationships", "Maintain professionalism"], quiz: { question: "How to tread carefully?", type: "open", reference_answer: "Balance respect with appropriate assertiveness." } },
+            { id: 11, name_zh: "泰", name_pinyin: "Tài", name_en: "Peace", trigram_upper: "☷", trigram_lower: "☰", modern_explainer: "Harmony and prosperity.", study_advice: ["Enjoy success while preparing", "Share knowledge"], life_advice: ["Appreciate peaceful times", "Use success to help"], psychology_advice: ["Cultivate inner peace", "Practice gratitude"], entrepreneurship_advice: ["Leverage success wisely", "Build for future"], quiz: { question: "How to maintain peace?", type: "open", reference_answer: "Balance appreciation with preparation for challenges." } },
+            { id: 12, name_zh: "否", name_pinyin: "Pǐ", name_en: "Standstill", trigram_upper: "☰", trigram_lower: "☷", modern_explainer: "Stagnation and blockage.", study_advice: ["Persist through difficulty", "Focus internally"], life_advice: ["Maintain integrity", "Focus on personal development"], psychology_advice: ["Practice resilience", "Inner strengthening"], entrepreneurship_advice: ["Weather difficult periods", "Maintain standards"], quiz: { question: "How to handle standstill?", type: "open", reference_answer: "Focus on what you can control and maintain integrity." } },
+            { id: 13, name_zh: "同人", name_pinyin: "Tóng Rén", name_en: "Fellowship", trigram_upper: "☰", trigram_lower: "☲", modern_explainer: "Universal cooperation.", study_advice: ["Build study communities", "Collaborate openly"], life_advice: ["Build relationships on values", "Work for common good"], psychology_advice: ["Practice inclusivity", "Build community"], entrepreneurship_advice: ["Create partnerships", "Shared vision"], quiz: { question: "Foundation of fellowship?", type: "open", reference_answer: "Shared values and mutual respect." } },
+            { id: 14, name_zh: "大有", name_pinyin: "Dà Yǒu", name_en: "Great Possession", trigram_upper: "☲", trigram_lower: "☰", modern_explainer: "Great abundance and responsibility.", study_advice: ["Use achievements to help", "Take greater responsibility"], life_advice: ["Use success to benefit others", "Remain humble"], psychology_advice: ["Practice generous leadership", "Stay grounded"], entrepreneurship_advice: ["Scale responsibly", "Give back"], quiz: { question: "How to handle abundance?", type: "open", reference_answer: "Use success wisely and generously." } },
+            { id: 15, name_zh: "謙", name_pinyin: "Qiān", name_en: "Modesty", trigram_upper: "☷", trigram_lower: "☶", modern_explainer: "Humility and understated excellence.", study_advice: ["Approach with humility", "Help without expecting"], life_advice: ["Practice genuine humility", "Serve others"], psychology_advice: ["Cultivate inner modesty", "Listen more"], entrepreneurship_advice: ["Lead with humility", "Focus on value"], quiz: { question: "Power of modesty?", type: "open", reference_answer: "True greatness comes through humble service." } },
+            { id: 16, name_zh: "豫", name_pinyin: "Yù", name_en: "Enthusiasm", trigram_upper: "☳", trigram_lower: "☷", modern_explainer: "Positive energy and inspiration.", study_advice: ["Cultivate genuine enthusiasm", "Inspire others"], life_advice: ["Approach with enthusiasm", "Find energizing work"], psychology_advice: ["Maintain positive energy", "Inspire through example"], entrepreneurship_advice: ["Lead with vision", "Build momentum"], quiz: { question: "How to maintain enthusiasm?", type: "open", reference_answer: "Balance excitement with realistic planning." } },
+            { id: 17, name_zh: "隨", name_pinyin: "Suí", name_en: "Following", trigram_upper: "☱", trigram_lower: "☳", modern_explainer: "Wisdom of following worthy leaders.", study_advice: ["Choose mentors wisely", "Follow proven methods"], life_advice: ["Choose leaders carefully", "Be flexible"], psychology_advice: ["Practice discernment", "Maintain judgment"], entrepreneurship_advice: ["Learn from successful models", "Adapt strategies"], quiz: { question: "When to follow?", type: "open", reference_answer: "Follow worthy leaders while maintaining your judgment." } },
+            { id: 18, name_zh: "蠱", name_pinyin: "Gǔ", name_en: "Work on Spoiled", trigram_upper: "☶", trigram_lower: "☴", modern_explainer: "Repair and renewal work.", study_advice: ["Address knowledge gaps", "Improve systems"], life_advice: ["Take on repair work", "Address problems"], psychology_advice: ["Heal past wounds", "Restore balance"], entrepreneurship_advice: ["Fix broken processes", "Turnaround situations"], quiz: { question: "Approach to repair work?", type: "open", reference_answer: "Systematic restoration with patience." } },
+            { id: 19, name_zh: "臨", name_pinyin: "Lín", name_en: "Approach", trigram_upper: "☷", trigram_lower: "☱", modern_explainer: "Favorable conditions for advancement.", study_advice: ["Seize opportunities", "Take leadership"], life_advice: ["Step forward confidently", "Take advantage"], psychology_advice: ["Embrace opportunities", "Build confidence"], entrepreneurship_advice: ["Capitalize on favorable conditions", "Expand wisely"], quiz: { question: "How to approach opportunities?", type: "open", reference_answer: "Step forward confidently while staying prepared." } },
+            { id: 20, name_zh: "觀", name_pinyin: "Guān", name_en: "Contemplation", trigram_upper: "☴", trigram_lower: "☷", modern_explainer: "Observation and reflection.", study_advice: ["Take time for reflection", "Observe carefully"], life_advice: ["Practice regular reflection", "Lead by example"], psychology_advice: ["Develop self-awareness", "Practice mindfulness"], entrepreneurship_advice: ["Study market patterns", "Reflect on strategy"], quiz: { question: "Value of contemplation?", type: "open", reference_answer: "Deep observation leads to wise action." } },
+            { id: 21, name_zh: "噬嗑", name_pinyin: "Shì Kè", name_en: "Biting Through", trigram_upper: "☲", trigram_lower: "☳", modern_explainer: "Breaking through obstacles decisively.", study_advice: ["Address problems directly", "Take decisive action"], life_advice: ["Break through obstacles", "Make difficult decisions"], psychology_advice: ["Face challenges directly", "Overcome barriers"], entrepreneurship_advice: ["Remove obstacles", "Make tough decisions"], quiz: { question: "When to bite through?", type: "open", reference_answer: "When gentle approaches have failed." } },
+            { id: 22, name_zh: "賁", name_pinyin: "Bì", name_en: "Grace", trigram_upper: "☶", trigram_lower: "☲", modern_explainer: "Beauty and proper presentation.", study_advice: ["Present work clearly", "Develop communication"], life_advice: ["Pay attention to presentation", "Cultivate beauty"], psychology_advice: ["Develop aesthetic sense", "Express authentically"], entrepreneurship_advice: ["Focus on presentation", "Brand aesthetics"], quiz: { question: "Role of grace?", type: "open", reference_answer: "Good presentation enhances but doesn't replace substance." } },
+            { id: 23, name_zh: "剝", name_pinyin: "Bō", name_en: "Splitting Apart", trigram_upper: "☶", trigram_lower: "☷", modern_explainer: "Natural cycles of decline.", study_advice: ["Accept setbacks as learning", "Reassess approach"], life_advice: ["Accept natural cycles", "Prepare for renewal"], psychology_advice: ["Practice acceptance", "Find meaning in difficulty"], entrepreneurship_advice: ["Manage decline gracefully", "Prepare for recovery"], quiz: { question: "How to handle decline?", type: "open", reference_answer: "Accept natural cycles while maintaining core values." } },
+            { id: 24, name_zh: "復", name_pinyin: "Fù", name_en: "Return", trigram_upper: "☷", trigram_lower: "☳", modern_explainer: "Renewal and new beginnings.", study_advice: ["Embrace fresh starts", "Return to fundamentals"], life_advice: ["Welcome new beginnings", "Return to core values"], psychology_advice: ["Practice renewal", "Fresh perspectives"], entrepreneurship_advice: ["Restart strategically", "Learn from past"], quiz: { question: "How to return wisely?", type: "open", reference_answer: "Start small and build gradually from lessons learned." } },
+            { id: 25, name_zh: "無妄", name_pinyin: "Wú Wàng", name_en: "Innocence", trigram_upper: "☰", trigram_lower: "☳", modern_explainer: "Natural spontaneity and authenticity.", study_advice: ["Approach with genuine curiosity", "Be authentic"], life_advice: ["Act from genuine motives", "Maintain authenticity"], psychology_advice: ["Cultivate natural responses", "Trust instincts"], entrepreneurship_advice: ["Authentic business practices", "Genuine value"], quiz: { question: "Value of innocence?", type: "open", reference_answer: "Authentic action from pure motives." } },
+            { id: 26, name_zh: "大畜", name_pinyin: "Dà Chù", name_en: "Great Taming", trigram_upper: "☶", trigram_lower: "☰", modern_explainer: "Accumulating strength and resources.", study_advice: ["Build knowledge systematically", "Accumulate skills"], life_advice: ["Build strength gradually", "Accumulate resources"], psychology_advice: ["Develop inner strength", "Build resilience"], entrepreneurship_advice: ["Build capabilities", "Accumulate assets"], quiz: { question: "How to tame greatness?", type: "open", reference_answer: "Systematic accumulation of strength and wisdom." } },
+            { id: 27, name_zh: "頤", name_pinyin: "Yí", name_en: "Nourishment", trigram_upper: "☶", trigram_lower: "☳", modern_explainer: "Proper nourishment and care.", study_advice: ["Nourish mind with quality", "Balanced learning"], life_advice: ["Nourish body and spirit", "Choose quality"], psychology_advice: ["Emotional nourishment", "Self-care"], entrepreneurship_advice: ["Nourish business growth", "Quality inputs"], quiz: { question: "What constitutes nourishment?", type: "open", reference_answer: "Quality inputs that support healthy growth." } },
+            { id: 28, name_zh: "大過", name_pinyin: "Dà Guò", name_en: "Great Excess", trigram_upper: "☱", trigram_lower: "☴", modern_explainer: "Extraordinary situations requiring care.", study_advice: ["Handle intense periods carefully", "Seek support"], life_advice: ["Navigate excess carefully", "Maintain balance"], psychology_advice: ["Manage intense emotions", "Seek stability"], entrepreneurship_advice: ["Handle rapid growth", "Maintain foundations"], quiz: { question: "How to handle excess?", type: "open", reference_answer: "Careful navigation with strong support." } },
+            { id: 29, name_zh: "坎", name_pinyin: "Kǎn", name_en: "The Abysmal", trigram_upper: "☵", trigram_lower: "☵", modern_explainer: "Danger and the need for caution.", study_advice: ["Navigate challenges carefully", "Seek guidance"], life_advice: ["Exercise caution in danger", "Stay alert"], psychology_advice: ["Face fears courageously", "Seek support"], entrepreneurship_advice: ["Navigate risks carefully", "Contingency planning"], quiz: { question: "How to face the abyss?", type: "open", reference_answer: "Careful navigation with courage and support." } },
+            { id: 30, name_zh: "離", name_pinyin: "Lí", name_en: "The Clinging", trigram_upper: "☲", trigram_lower: "☲", modern_explainer: "Clarity and illumination.", study_advice: ["Seek clarity in learning", "Illuminate understanding"], life_advice: ["Bring clarity to situations", "Share light"], psychology_advice: ["Develop clear thinking", "Illuminate truth"], entrepreneurship_advice: ["Clear communication", "Transparent practices"], quiz: { question: "How to cling properly?", type: "open", reference_answer: "Attach to what brings clarity and truth." } },
+            { id: 31, name_zh: "咸", name_pinyin: "Xián", name_en: "Influence", trigram_upper: "☱", trigram_lower: "☶", modern_explainer: "Mutual attraction and influence.", study_advice: ["Influence through example", "Attract good mentors"], life_advice: ["Influence positively", "Attract quality relationships"], psychology_advice: ["Healthy mutual influence", "Positive attraction"], entrepreneurship_advice: ["Influence stakeholders positively", "Attract talent"], quiz: { question: "How to influence properly?", type: "open", reference_answer: "Through authentic example and mutual respect." } },
+            { id: 32, name_zh: "恆", name_pinyin: "Héng", name_en: "Duration", trigram_upper: "☳", trigram_lower: "☴", modern_explainer: "Perseverance and consistency.", study_advice: ["Maintain consistent effort", "Long-term commitment"], life_advice: ["Practice perseverance", "Maintain consistency"], psychology_advice: ["Develop lasting habits", "Consistent growth"], entrepreneurship_advice: ["Build lasting value", "Consistent execution"], quiz: { question: "Secret of duration?", type: "open", reference_answer: "Consistent effort over time." } },
+            { id: 33, name_zh: "遯", name_pinyin: "Dùn", name_en: "Retreat", trigram_upper: "☰", trigram_lower: "☶", modern_explainer: "Strategic withdrawal.", study_advice: ["Know when to step back", "Strategic breaks"], life_advice: ["Retreat when necessary", "Preserve energy"], psychology_advice: ["Healthy boundaries", "Strategic withdrawal"], entrepreneurship_advice: ["Strategic retreat", "Preserve resources"], quiz: { question: "When to retreat?", type: "open", reference_answer: "When strategic withdrawal preserves strength." } },
+            { id: 34, name_zh: "大壯", name_pinyin: "Dà Zhuàng", name_en: "Great Power", trigram_upper: "☳", trigram_lower: "☰", modern_explainer: "Great strength requiring wisdom.", study_advice: ["Use knowledge responsibly", "Help others learn"], life_advice: ["Use power wisely", "Help others"], psychology_advice: ["Channel strength positively", "Responsible leadership"], entrepreneurship_advice: ["Use market power responsibly", "Ethical leadership"], quiz: { question: "How to use great power?", type: "open", reference_answer: "With wisdom, responsibility, and service to others." } },
+            { id: 35, name_zh: "晉", name_pinyin: "Jìn", name_en: "Progress", trigram_upper: "☲", trigram_lower: "☷", modern_explainer: "Steady advancement and progress.", study_advice: ["Make steady progress", "Build on achievements"], life_advice: ["Advance steadily", "Build momentum"], psychology_advice: ["Consistent personal growth", "Celebrate progress"], entrepreneurship_advice: ["Steady business growth", "Build on success"], quiz: { question: "How to ensure progress?", type: "open", reference_answer: "Steady advancement building on solid foundations." } },
+            { id: 36, name_zh: "明夷", name_pinyin: "Míng Yí", name_en: "Darkening Light", trigram_upper: "☷", trigram_lower: "☲", modern_explainer: "Hiding one's light in dark times.", study_advice: ["Preserve knowledge in difficult times", "Study quietly"], life_advice: ["Protect your light", "Wait for better times"], psychology_advice: ["Preserve inner light", "Practice patience"], entrepreneurship_advice: ["Preserve resources", "Wait for opportunities"], quiz: { question: "How to handle darkening?", type: "open", reference_answer: "Preserve your light while waiting for better conditions." } },
+            { id: 37, name_zh: "家人", name_pinyin: "Jiā Rén", name_en: "The Family", trigram_upper: "☴", trigram_lower: "☲", modern_explainer: "Family harmony and relationships.", study_advice: ["Create supportive study family", "Help study partners"], life_advice: ["Nurture family relationships", "Create harmony"], psychology_advice: ["Healthy family dynamics", "Emotional support"], entrepreneurship_advice: ["Build company culture", "Team as family"], quiz: { question: "Foundation of family harmony?", type: "open", reference_answer: "Mutual respect, support, and shared values." } },
+            { id: 38, name_zh: "睽", name_pinyin: "Kuí", name_en: "Opposition", trigram_upper: "☲", trigram_lower: "☱", modern_explainer: "Dealing with opposition and differences.", study_advice: ["Learn from different perspectives", "Bridge differences"], life_advice: ["Handle opposition wisely", "Find common ground"], psychology_advice: ["Integrate opposing forces", "Balance perspectives"], entrepreneurship_advice: ["Handle competition", "Differentiate value"], quiz: { question: "How to handle opposition?", type: "open", reference_answer: "Seek understanding and find common ground." } },
+            { id: 39, name_zh: "蹇", name_pinyin: "Jiǎn", name_en: "Obstruction", trigram_upper: "☵", trigram_lower: "☶", modern_explainer: "Obstacles requiring patience.", study_advice: ["Work around obstacles", "Find alternative paths"], life_advice: ["Navigate obstacles patiently", "Seek help"], psychology_advice: ["Overcome mental blocks", "Patient persistence"], entrepreneurship_advice: ["Navigate business obstacles", "Creative solutions"], quiz: { question: "Best approach to obstruction?", type: "open", reference_answer: "Patient navigation with creative alternatives." } },
+            { id: 40, name_zh: "解", name_pinyin: "Jiě", name_en: "Deliverance", trigram_upper: "☳", trigram_lower: "☵", modern_explainer: "Liberation and release.", study_advice: ["Break free from limiting beliefs", "New learning approaches"], life_advice: ["Seek liberation", "Release what doesn't serve"], psychology_advice: ["Emotional release", "Break free from patterns"], entrepreneurship_advice: ["Break through barriers", "Innovative solutions"], quiz: { question: "How to achieve deliverance?", type: "open", reference_answer: "Release what no longer serves and embrace new possibilities." } },
+            { id: 41, name_zh: "損", name_pinyin: "Sǔn", name_en: "Decrease", trigram_upper: "☶", trigram_lower: "☱", modern_explainer: "Beneficial reduction and simplification.", study_advice: ["Focus on essentials", "Eliminate distractions"], life_advice: ["Simplify life", "Focus on what matters"], psychology_advice: ["Reduce mental clutter", "Simplify thoughts"], entrepreneurship_advice: ["Streamline operations", "Focus on core value"], quiz: { question: "When is decrease beneficial?", type: "open", reference_answer: "When it allows focus on what truly matters." } },
+            { id: 42, name_zh: "益", name_pinyin: "Yì", name_en: "Increase", trigram_upper: "☴", trigram_lower: "☳", modern_explainer: "Beneficial growth and expansion.", study_advice: ["Expand knowledge systematically", "Share learning"], life_advice: ["Grow in beneficial ways", "Help others grow"], psychology_advice: ["Positive personal growth", "Expand capabilities"], entrepreneurship_advice: ["Beneficial business growth", "Value creation"], quiz: { question: "How to increase beneficially?", type: "open", reference_answer: "Growth that benefits self and others sustainably." } },
+            { id: 43, name_zh: "夬", name_pinyin: "Guài", name_en: "Breakthrough", trigram_upper: "☱", trigram_lower: "☰", modern_explainer: "Decisive breakthrough moment.", study_advice: ["Make decisive learning breakthroughs", "Overcome barriers"], life_advice: ["Make necessary breakthroughs", "Decisive action"], psychology_advice: ["Break through limitations", "Decisive change"], entrepreneurship_advice: ["Market breakthrough", "Decisive moves"], quiz: { question: "How to achieve breakthrough?", type: "open", reference_answer: "Decisive action when the moment is right." } },
+            { id: 44, name_zh: "姤", name_pinyin: "Gòu", name_en: "Coming to Meet", trigram_upper: "☰", trigram_lower: "☴", modern_explainer: "Unexpected encounters and meetings.", study_advice: ["Be open to unexpected learning", "Welcome new ideas"], life_advice: ["Be open to new encounters", "Welcome opportunities"], psychology_advice: ["Openness to new experiences", "Embrace the unexpected"], entrepreneurship_advice: ["Unexpected opportunities", "Network openly"], quiz: { question: "How to handle unexpected meetings?", type: "open", reference_answer: "Stay open while maintaining discernment." } },
+            { id: 45, name_zh: "萃", name_pinyin: "Cuì", name_en: "Gathering Together", trigram_upper: "☱", trigram_lower: "☷", modern_explainer: "Bringing people together.", study_advice: ["Gather study resources", "Bring learners together"], life_advice: ["Gather supportive people", "Create community"], psychology_advice: ["Gather inner resources", "Build support network"], entrepreneurship_advice: ["Gather talent and resources", "Build teams"], quiz: { question: "Purpose of gathering?", type: "open", reference_answer: "Collective strength for common goals." } },
+            { id: 46, name_zh: "升", name_pinyin: "Shēng", name_en: "Pushing Upward", trigram_upper: "☷", trigram_lower: "☴", modern_explainer: "Gradual upward movement.", study_advice: ["Push upward in learning", "Gradual advancement"], life_advice: ["Steady upward progress", "Persistent effort"], psychology_advice: ["Gradual self-improvement", "Steady growth"], entrepreneurship_advice: ["Steady business ascent", "Gradual scaling"], quiz: { question: "How to push upward effectively?", type: "open", reference_answer: "Steady, persistent effort with clear direction." } },
+            { id: 47, name_zh: "困", name_pinyin: "Kùn", name_en: "Oppression", trigram_upper: "☱", trigram_lower: "☵", modern_explainer: "Dealing with oppressive circumstances.", study_advice: ["Persevere through difficult studies", "Seek support"], life_advice: ["Endure oppression with dignity", "Maintain hope"], psychology_advice: ["Cope with pressure", "Build resilience"], entrepreneurship_advice: ["Navigate difficult markets", "Preserve resources"], quiz: { question: "How to handle oppression?", type: "open", reference_answer: "Maintain dignity and inner strength while seeking support." } },
+            { id: 48, name_zh: "井", name_pinyin: "Jǐng", name_en: "The Well", trigram_upper: "☵", trigram_lower: "☴", modern_explainer: "Inexhaustible source of nourishment.", study_advice: ["Tap into deep knowledge sources", "Share wisdom"], life_advice: ["Access inner wisdom", "Nourish others"], psychology_advice: ["Deep inner resources", "Spiritual nourishment"], entrepreneurship_advice: ["Sustainable value creation", "Renewable resources"], quiz: { question: "What makes a good well?", type: "open", reference_answer: "Clean, deep, and accessible to all who need it." } },
+            { id: 49, name_zh: "革", name_pinyin: "Gé", name_en: "Revolution", trigram_upper: "☱", trigram_lower: "☲", modern_explainer: "Necessary change and transformation.", study_advice: ["Revolutionary learning approaches", "Transform methods"], life_advice: ["Embrace necessary change", "Transform outdated patterns"], psychology_advice: ["Personal transformation", "Revolutionary thinking"], entrepreneurship_advice: ["Business transformation", "Disruptive innovation"], quiz: { question: "When is revolution necessary?", type: "open", reference_answer: "When existing systems no longer serve their purpose." } },
+            { id: 50, name_zh: "鼎", name_pinyin: "Dǐng", name_en: "The Cauldron", trigram_upper: "☲", trigram_lower: "☴", modern_explainer: "Transformation and nourishment.", study_advice: ["Transform knowledge into wisdom", "Nourish understanding"], life_advice: ["Transform experiences", "Nourish growth"], psychology_advice: ["Transform emotions", "Nourish spirit"], entrepreneurship_advice: ["Transform resources", "Create value"], quiz: { question: "Purpose of the cauldron?", type: "open", reference_answer: "Transform raw materials into nourishment." } },
+            { id: 51, name_zh: "震", name_pinyin: "Zhèn", name_en: "The Arousing", trigram_upper: "☳", trigram_lower: "☳", modern_explainer: "Shock and awakening.", study_advice: ["Learn from shocking revelations", "Stay alert"], life_advice: ["Handle shocks with composure", "Learn from surprises"], psychology_advice: ["Process shocking events", "Maintain equilibrium"], entrepreneurship_advice: ["Adapt to market shocks", "Stay resilient"], quiz: { question: "How to handle arousing events?", type: "open", reference_answer: "Stay centered while learning from the shock." } },
+            { id: 52, name_zh: "艮", name_pinyin: "Gèn", name_en: "Keeping Still", trigram_upper: "☶", trigram_lower: "☶", modern_explainer: "Stillness and meditation.", study_advice: ["Practice stillness in learning", "Meditative study"], life_advice: ["Cultivate inner stillness", "Know when to stop"], psychology_advice: ["Practice meditation", "Inner peace"], entrepreneurship_advice: ["Strategic pauses", "Reflective planning"], quiz: { question: "Value of keeping still?", type: "open", reference_answer: "Clarity and wisdom emerge from stillness." } },
+            { id: 53, name_zh: "漸", name_pinyin: "Jiàn", name_en: "Development", trigram_upper: "☴", trigram_lower: "☶", modern_explainer: "Gradual development and progress.", study_advice: ["Develop skills gradually", "Steady learning"], life_advice: ["Gradual development", "Patient progress"], psychology_advice: ["Gradual personal development", "Steady growth"], entrepreneurship_advice: ["Gradual business development", "Sustainable growth"], quiz: { question: "Key to development?", type: "open", reference_answer: "Gradual, steady progress with patience." } },
+            { id: 54, name_zh: "歸妹", name_pinyin: "Guī Mèi", name_en: "Marrying Maiden", trigram_upper: "☳", trigram_lower: "☱", modern_explainer: "Proper relationships and timing.", study_advice: ["Form proper study relationships", "Right timing"], life_advice: ["Build proper relationships", "Respect timing"], psychology_advice: ["Healthy relationship patterns", "Emotional timing"], entrepreneurship_advice: ["Strategic partnerships", "Market timing"], quiz: { question: "Importance of proper relationships?", type: "open", reference_answer: "Right relationships at the right time create harmony." } },
+            { id: 55, name_zh: "豐", name_pinyin: "Fēng", name_en: "Abundance", trigram_upper: "☳", trigram_lower: "☲", modern_explainer: "Peak abundance and fullness.", study_advice: ["Make most of abundant resources", "Share knowledge"], life_advice: ["Enjoy abundance wisely", "Share with others"], psychology_advice: ["Appreciate abundance", "Grateful mindset"], entrepreneurship_advice: ["Leverage abundant resources", "Scale wisely"], quiz: { question: "How to handle abundance?", type: "open", reference_answer: "Use wisely and share generously." } },
+            { id: 56, name_zh: "旅", name_pinyin: "Lǚ", name_en: "The Wanderer", trigram_upper: "☲", trigram_lower: "☶", modern_explainer: "Journey and adaptation.", study_advice: ["Learn while traveling", "Adapt to new environments"], life_advice: ["Embrace the journey", "Adapt to change"], psychology_advice: ["Inner journey", "Adaptability"], entrepreneurship_advice: ["Business journey", "Market adaptation"], quiz: { question: "Wisdom of the wanderer?", type: "open", reference_answer: "Adaptability and openness to new experiences." } },
+            { id: 57, name_zh: "巽", name_pinyin: "Xùn", name_en: "The Gentle", trigram_upper: "☴", trigram_lower: "☴", modern_explainer: "Gentle penetration and influence.", study_advice: ["Gentle but persistent learning", "Subtle understanding"], life_advice: ["Gentle influence", "Persistent kindness"], psychology_advice: ["Gentle self-improvement", "Subtle changes"], entrepreneurship_advice: ["Gentle market penetration", "Subtle influence"], quiz: { question: "Power of gentleness?", type: "open", reference_answer: "Gentle persistence can penetrate the hardest obstacles." } },
+            { id: 58, name_zh: "兌", name_pinyin: "Duì", name_en: "The Joyous", trigram_upper: "☱", trigram_lower: "☱", modern_explainer: "Joy and cheerfulness.", study_advice: ["Find joy in learning", "Share enthusiasm"], life_advice: ["Cultivate genuine joy", "Spread happiness"], psychology_advice: ["Inner joy", "Positive emotions"], entrepreneurship_advice: ["Joyful work culture", "Positive energy"], quiz: { question: "Source of true joy?", type: "open", reference_answer: "Authentic expression and shared happiness." } },
+            { id: 59, name_zh: "渙", name_pinyin: "Huàn", name_en: "Dispersion", trigram_upper: "☴", trigram_lower: "☵", modern_explainer: "Dissolution and scattering.", study_advice: ["Disperse knowledge widely", "Break down barriers"], life_advice: ["Dissolve rigid patterns", "Spread benefits"], psychology_advice: ["Dissolve mental blocks", "Emotional release"], entrepreneurship_advice: ["Disperse resources wisely", "Break down silos"], quiz: { question: "When is dispersion beneficial?", type: "open", reference_answer: "When it breaks down harmful barriers and spreads benefits." } },
+            { id: 60, name_zh: "節", name_pinyin: "Jié", name_en: "Limitation", trigram_upper: "☵", trigram_lower: "☱", modern_explainer: "Beneficial limits and moderation.", study_advice: ["Set healthy study limits", "Balanced learning"], life_advice: ["Practice moderation", "Set healthy boundaries"], psychology_advice: ["Healthy limitations", "Self-discipline"], entrepreneurship_advice: ["Strategic limitations", "Resource management"], quiz: { question: "Value of limitation?", type: "open", reference_answer: "Healthy limits create focus and sustainability." } },
+            { id: 61, name_zh: "中孚", name_pinyin: "Zhōng Fú", name_en: "Inner Truth", trigram_upper: "☴", trigram_lower: "☱", modern_explainer: "Sincerity and inner truth.", study_advice: ["Seek inner truth in learning", "Authentic understanding"], life_advice: ["Live from inner truth", "Authentic expression"], psychology_advice: ["Connect with inner truth", "Authentic self"], entrepreneurship_advice: ["Authentic business practices", "True value"], quiz: { question: "How to find inner truth?", type: "open", reference_answer: "Through sincere self-reflection and authentic expression." } },
+            { id: 62, name_zh: "小過", name_pinyin: "Xiǎo Guò", name_en: "Small Exceeding", trigram_upper: "☳", trigram_lower: "☶", modern_explainer: "Small excesses requiring attention.", study_advice: ["Pay attention to small details", "Careful precision"], life_advice: ["Attend to small matters", "Careful attention"], psychology_advice: ["Notice small patterns", "Mindful awareness"], entrepreneurship_advice: ["Attention to details", "Quality focus"], quiz: { question: "Importance of small exceeding?", type: "open", reference_answer: "Small details often determine overall success." } },
+            { id: 63, name_zh: "既濟", name_pinyin: "Jì Jì", name_en: "After Completion", trigram_upper: "☵", trigram_lower: "☲", modern_explainer: "Completion and new beginnings.", study_advice: ["Complete projects fully", "Prepare for next phase"], life_advice: ["Celebrate completion", "Prepare for new cycle"], psychology_advice: ["Completion brings peace", "Ready for growth"], entrepreneurship_advice: ["Complete projects well", "Plan next phase"], quiz: { question: "What follows completion?", type: "open", reference_answer: "Preparation for the next cycle of growth." } },
+            { id: 64, name_zh: "未濟", name_pinyin: "Wèi Jì", name_en: "Before Completion", trigram_upper: "☲", trigram_lower: "☵", modern_explainer: "Potential and careful progress.", study_advice: ["Careful progress toward goals", "Maintain momentum"], life_advice: ["Careful final steps", "Maintain vigilance"], psychology_advice: ["Potential for completion", "Sustained effort"], entrepreneurship_advice: ["Careful final execution", "Maintain focus"], quiz: { question: "Key to before completion?", type: "open", reference_answer: "Careful attention and sustained effort until the end." } }
+        ];
+
+        // Quotes data
+        const quotes = [
+            { text: "The sage is guided by what he feels and not by what he sees.", source: "Tao Te Ching" },
+            { text: "When I let go of what I am, I become what I might be.", source: "Lao Tzu" },
+            { text: "The journey of a thousand miles begins with one step.", source: "Tao Te Ching" },
+            { text: "Nature does not hurry, yet everything is accomplished.", source: "Lao Tzu" },
+            { text: "He who knows that enough is enough will always have enough.", source: "Tao Te Ching" }
+        ];
+
+        // Achievements data
+        const achievements = [
+            { id: "beginner_seal", name: "Beginner Seal", description: "Saved your first hexagram to the journal", icon: "🌱" },
+            { id: "seeker_seal", name: "Seeker Seal", description: "Completed your first quiz", icon: "🔍" },
+            { id: "explorer_seal", name: "Explorer Seal", description: "Viewed 10+ hexagrams in the library", icon: "🗺️" },
+            { id: "scholar_seal", name: "Scholar Seal", description: "Completed 5 quizzes successfully", icon: "📚" },
+            { id: "wisdom_keeper_seal", name: "Wisdom Keeper Seal", description: "Maintained a 7-day journal streak", icon: "🏛️" },
+            { id: "master_seal", name: "Master Seal", description: "Explored all hexagrams", icon: "👑" }
+        ];
+
+        // Services
+        const journalService = {
+            saveEntry: (entry) => {
+                const newEntry = {
+                    ...entry,
+                    id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+                    timestamp: Date.now()
+                };
+                const entries = journalService.listEntries();
+                entries.unshift(newEntry);
+                localStorage.setItem('yiguide_journal', JSON.stringify(entries));
+                return newEntry;
+            },
+            
+            listEntries: () => {
+                try {
+                    const stored = localStorage.getItem('yiguide_journal');
+                    if (!stored) return [];
+                    const entries = JSON.parse(stored);
+                    return entries.sort((a, b) => b.timestamp - a.timestamp);
+                } catch (error) {
+                    return [];
+                }
+            },
+            
+            deleteEntry: (id) => {
+                try {
+                    const entries = journalService.listEntries();
+                    const filteredEntries = entries.filter(entry => entry.id !== id);
+                    localStorage.setItem('yiguide_journal', JSON.stringify(filteredEntries));
+                    return true;
+                } catch (error) {
+                    return false;
+                }
+            }
+        };
+
+        const achievementService = {
+            getStats: () => {
+                try {
+                    const stored = localStorage.getItem('yiguide_stats');
+                    return stored ? JSON.parse(stored) : {
+                        journalEntries: 0,
+                        quizzesCompleted: 0,
+                        hexagramsViewed: [],
+                        unlockedAchievements: []
+                    };
+                } catch (error) {
+                    return { journalEntries: 0, quizzesCompleted: 0, hexagramsViewed: [], unlockedAchievements: [] };
+                }
+            },
+            
+            updateStats: (updates) => {
+                const currentStats = achievementService.getStats();
+                const newStats = { ...currentStats, ...updates };
+                localStorage.setItem('yiguide_stats', JSON.stringify(newStats));
+                return newStats;
+            },
+            
+            trackJournal: () => {
+                const stats = achievementService.getStats();
+                const newCount = stats.journalEntries + 1;
+                const unlocked = [];
+                
+                if (newCount === 1 && !stats.unlockedAchievements.includes('beginner_seal')) {
+                    unlocked.push('beginner_seal');
+                }
+                
+                achievementService.updateStats({
+                    journalEntries: newCount,
+                    unlockedAchievements: [...stats.unlockedAchievements, ...unlocked]
+                });
+                
+                return unlocked;
+            },
+            
+            trackQuiz: () => {
+                const stats = achievementService.getStats();
+                const newCount = stats.quizzesCompleted + 1;
+                const unlocked = [];
+                
+                if (newCount === 1 && !stats.unlockedAchievements.includes('seeker_seal')) {
+                    unlocked.push('seeker_seal');
+                }
+                if (newCount >= 5 && !stats.unlockedAchievements.includes('scholar_seal')) {
+                    unlocked.push('scholar_seal');
+                }
+                
+                achievementService.updateStats({
+                    quizzesCompleted: newCount,
+                    unlockedAchievements: [...stats.unlockedAchievements, ...unlocked]
+                });
+                
+                return unlocked;
+            },
+            
+            trackExplore: (hexagramId) => {
+                const stats = achievementService.getStats();
+                const viewed = [...new Set([...stats.hexagramsViewed, hexagramId])];
+                const unlocked = [];
+                
+                if (viewed.length >= 10 && !stats.unlockedAchievements.includes('explorer_seal')) {
+                    unlocked.push('explorer_seal');
+                }
+                
+                achievementService.updateStats({
+                    hexagramsViewed: viewed,
+                    unlockedAchievements: [...stats.unlockedAchievements, ...unlocked]
+                });
+                
+                return unlocked;
+            }
+        };
+
+        const getRandomHexagram = () => {
+            const randomIndex = Math.floor(Math.random() * hexagrams.length);
+            return hexagrams[randomIndex];
+        };
+
+        const getHexagramById = (id) => {
+            return hexagrams.find(h => h.id === id);
+        };
+
+        const getTodaysQuote = () => {
+            const today = new Date().toDateString();
+            const quoteIndex = today.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) % quotes.length;
+            return quotes[quoteIndex];
+        };
+
+        // Components
+        const TaijiSpinner = ({ isSpinning, isOverlay = false }) => {
+            const spinnerContent = (
+                <motion.div
+                    className={isOverlay ? "w-24 h-24" : "w-16 h-16 mx-auto mb-4"}
+                    animate={isSpinning ? { rotate: 360 } : { rotate: 0 }}
+                    transition={{ 
+                        duration: 1.5, 
+                        ease: "easeInOut",
+                        repeat: isSpinning ? Infinity : 0,
+                        repeatType: "loop"
+                    }}
+                >
+                    <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-lg">
+                        <circle cx="50" cy="50" r="48" fill="white" stroke="#8b7355" strokeWidth="2"/>
+                        <path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2" fill="#1a1a1a"/>
+                        <circle cx="50" cy="26" r="8" fill="white"/>
+                        <circle cx="50" cy="74" r="8" fill="#1a1a1a"/>
+                    </svg>
+                </motion.div>
+            );
+
+            if (isOverlay) {
+                return (
+                    <AnimatePresence>
+                        {isSpinning && (
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                transition={{ duration: 0.3 }}
+                                className="taiji-overlay bg-black bg-opacity-20 backdrop-blur-sm"
+                            >
+                                <motion.div
+                                    initial={{ scale: 0.8, opacity: 0 }}
+                                    animate={{ scale: 1, opacity: 1 }}
+                                    exit={{ scale: 0.8, opacity: 0 }}
+                                    transition={{ duration: 0.4, ease: "easeOut" }}
+                                    className="bg-white bg-opacity-95 rounded-full p-8 shadow-2xl flex flex-col items-center"
+                                >
+                                    {spinnerContent}
+                                    <motion.p
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: 0.2 }}
+                                        className="text-center text-stone-600 font-medium mt-4"
+                                    >
+                                        Drawing wisdom...
+                                    </motion.p>
+                                </motion.div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                );
+            }
+
+            return spinnerContent;
+        };
+
+        const CategorySelector = ({ selectedCategory, onCategoryChange }) => {
+            const categories = [
+                { id: 'study', name: 'Study', icon: '📚' },
+                { id: 'life', name: 'Life', icon: '🌱' },
+                { id: 'psychology', name: 'Psychology', icon: '🧠' },
+                { id: 'entrepreneurship', name: 'Business', icon: '💼' }
+            ];
+
+            return (
+                <div className="mb-6">
+                    <h3 className="text-center text-white text-sm mb-3 font-medium">
+                        Choose your focus area:
+                    </h3>
+                    <div className="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+                        {categories.map(category => (
+                            <motion.button
+                                key={category.id}
+                                onClick={() => onCategoryChange(category.id)}
+                                className={`p-3 rounded-lg border-2 transition-all ${
+                                    selectedCategory === category.id
+                                        ? 'border-white bg-white bg-opacity-20'
+                                        : 'border-gray-400 bg-white bg-opacity-10 hover:border-white'
+                                }`}
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.98 }}
+                            >
+                                <div className="text-center">
+                                    <div className="text-2xl mb-1">{category.icon}</div>
+                                    <div className="text-sm font-medium text-white">{category.name}</div>
+                                </div>
+                            </motion.button>
+                        ))}
+                    </div>
+                    {selectedCategory && (
+                        <motion.p
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="text-center text-xs text-gray-300 mt-3"
+                        >
+                            Drawing wisdom for: <span className="capitalize">{selectedCategory}</span>
+                        </motion.p>
+                    )}
+                </div>
+            );
+        };
+
+        const Quiz = ({ hexagram, onComplete }) => {
+            const [showQuiz, setShowQuiz] = useState(false);
+            const [userAnswer, setUserAnswer] = useState('');
+            const [selectedOption, setSelectedOption] = useState(null);
+            const [showAnswer, setShowAnswer] = useState(false);
+            const [isSubmitted, setIsSubmitted] = useState(false);
+
+            if (!hexagram?.quiz) return null;
+
+            const { question, type, options, correct_answer, reference_answer } = hexagram.quiz;
+
+            const handleSubmit = () => {
+                setIsSubmitted(true);
+                setShowAnswer(true);
+                if (onComplete) {
+                    onComplete({
+                        hexagramId: hexagram.id,
+                        question,
+                        userAnswer: type === 'multiple_choice' ? options[selectedOption] : userAnswer,
+                        isCorrect: type === 'multiple_choice' ? selectedOption === correct_answer : userAnswer.trim().length > 10
+                    });
+                }
+            };
+
+            return (
+                <div className="mt-6">
+                    {!showQuiz ? (
+                        <motion.button
+                            onClick={() => setShowQuiz(true)}
+                            className="scroll-frame w-full"
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                        >
+                            <div className="scroll-inner px-4 py-3 text-center">
+                                <span className="text-stone-700 font-medium">
+                                    🧠 Take Quiz Challenge
+                                </span>
+                            </div>
+                        </motion.button>
+                    ) : (
+                        <div className="scroll-frame">
+                            <div className="scroll-inner p-4">
+                                <div className="flex justify-between items-center mb-4">
+                                    <h3 className="text-lg font-semibold text-stone-700">Quiz Challenge</h3>
+                                    <button
+                                        onClick={() => setShowQuiz(false)}
+                                        className="text-stone-500 hover:text-stone-700 text-sm"
+                                    >
+                                        ✕
+                                    </button>
+                                </div>
+
+                                <p className="text-sm text-stone-600 leading-relaxed mb-4">{question}</p>
+
+                                {type === 'open' ? (
+                                    <textarea
+                                        value={userAnswer}
+                                        onChange={(e) => setUserAnswer(e.target.value)}
+                                        placeholder="Share your thoughts..."
+                                        className="w-full p-3 border border-stone-300 rounded-lg resize-none h-24 text-sm"
+                                        disabled={isSubmitted}
+                                    />
+                                ) : (
+                                    <div className="space-y-2 mb-4">
+                                        {options?.map((option, index) => (
+                                            <label
+                                                key={index}
+                                                className={`flex items-center p-2 rounded-lg cursor-pointer transition-colors ${
+                                                    selectedOption === index ? 'bg-stone-200' : 'hover:bg-stone-100'
+                                                }`}
+                                            >
+                                                <input
+                                                    type="radio"
+                                                    name="quiz-option"
+                                                    checked={selectedOption === index}
+                                                    onChange={() => setSelectedOption(index)}
+                                                    disabled={isSubmitted}
+                                                    className="mr-2"
+                                                />
+                                                <span className="text-sm text-stone-700">{option}</span>
+                                                {isSubmitted && index === correct_answer && (
+                                                    <span className="ml-auto text-green-600">✓</span>
+                                                )}
+                                            </label>
+                                        ))}
+                                    </div>
+                                )}
+
+                                {!isSubmitted ? (
+                                    <button
+                                        onClick={handleSubmit}
+                                        disabled={
+                                            (type === 'open' && userAnswer.trim().length < 10) ||
+                                            (type === 'multiple_choice' && selectedOption === null)
+                                        }
+                                        className="w-full bg-stone-600 text-white py-2 px-4 rounded-lg text-sm font-medium hover:bg-stone-700 transition-colors disabled:opacity-50"
+                                    >
+                                        Submit Answer
+                                    </button>
+                                ) : (
+                                    <div>
+                                        {showAnswer && (
+                                            <div className="bg-stone-50 p-3 rounded-lg border-l-4 border-stone-400 mb-3">
+                                                <h4 className="text-sm font-semibold text-stone-700 mb-2">Reference Answer:</h4>
+                                                <p className="text-sm text-stone-600 leading-relaxed">{reference_answer}</p>
+                                            </div>
+                                        )}
+                                        <button
+                                            onClick={() => setShowQuiz(false)}
+                                            className="w-full bg-stone-600 text-white py-2 px-4 rounded-lg text-sm font-medium hover:bg-stone-700 transition-colors"
+                                        >
+                                            Close Quiz
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        const HexagramCard = ({ hexagram, selectedCategory, onSave }) => {
+            const [isFlipped, setIsFlipped] = useState(false);
+
+            const getCategoryAdvice = () => {
+                const categoryKey = `${selectedCategory}_advice`;
+                return hexagram[categoryKey] || hexagram.study_advice || [];
+            };
+
+            const handleFlip = () => {
+                setIsFlipped(!isFlipped);
+            };
+
+            const handleSave = () => {
+                const entry = journalService.saveEntry({
+                    dateISO: new Date().toISOString().split('T')[0],
+                    hexagramId: hexagram.id,
+                    adviceType: selectedCategory
+                });
+                
+                if (onSave) onSave(entry);
+            };
+
+            return (
+                <motion.div 
+                    className="perspective-1000 w-full max-w-sm mx-auto"
+                    initial={{ opacity: 0, scale: 0.8, rotateY: -15 }}
+                    animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
+                >
+                    <motion.div
+                        className="relative w-full h-96 cursor-pointer"
+                        style={{ transformStyle: "preserve-3d" }}
+                        animate={{ rotateY: isFlipped ? 180 : 0 }}
+                        transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+                        onClick={handleFlip}
+                    >
+                        {/* Front Side */}
+                        <div className="absolute inset-0 scroll-frame backface-hidden">
+                            <div className="scroll-inner h-full flex flex-col items-center justify-center text-center">
+                                <div className="text-7xl mb-6 drop-shadow-sm">
+                                    {hexagram.trigram_upper}{hexagram.trigram_lower}
+                                </div>
+                                <h2 className="text-2xl font-bold text-stone-700 mb-2">
+                                    {hexagram.name_zh}
+                                </h2>
+                                <h3 className="text-lg text-stone-600 mb-4">
+                                    {hexagram.name_en}
+                                </h3>
+                                <p className="text-sm text-stone-500 italic">
+                                    Click to reveal wisdom
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Back Side */}
+                        <div 
+                            className="absolute inset-0 scroll-frame backface-hidden overflow-hidden"
+                            style={{ transform: "rotateY(180deg)" }}
+                        >
+                            <div className="scroll-inner h-full flex flex-col justify-between p-3">
+                                <div className="flex-1 overflow-y-auto">
+                                    <h3 className="text-sm font-semibold text-stone-700 mb-2">Classic Text</h3>
+                                    <p className="text-xs text-stone-600 mb-3 italic leading-relaxed">
+                                        {hexagram.classic_text}
+                                    </p>
+                                    
+                                    <h3 className="text-sm font-semibold text-stone-700 mb-2">Modern Understanding</h3>
+                                    <p className="text-xs text-stone-600 mb-3 leading-relaxed">
+                                        {hexagram.modern_explainer}
+                                    </p>
+                                    
+                                    <h3 className="text-sm font-semibold text-stone-700 mb-2">
+                                        {selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)} Guidance
+                                    </h3>
+                                    <ul className="text-xs text-stone-600 mb-3 leading-relaxed list-disc list-inside">
+                                        {getCategoryAdvice().slice(0, 2).map((advice, index) => (
+                                            <li key={index} className="mb-1">{advice}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                                
+                                <motion.button
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleSave();
+                                    }}
+                                    className="w-full bg-stone-600 text-white px-3 py-2 rounded-lg text-xs font-medium hover:bg-stone-700 transition-colors mt-2"
+                                    whileHover={{ scale: 1.02 }}
+                                    whileTap={{ scale: 0.98 }}
+                                >
+                                    Save to Journal
+                                </motion.button>
+                            </div>
+                        </div>
+                    </motion.div>
+                </motion.div>
+            );
+        };
+
+        const DrawButton = ({ onDraw, isDrawing }) => {
+            return (
+                <motion.button
+                    onClick={onDraw}
+                    disabled={isDrawing}
+                    className="scroll-frame mx-auto block"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                >
+                    <div className="scroll-inner px-8 py-4">
+                        <span className="text-xl font-semibold text-stone-700">
+                            {isDrawing ? "Drawing..." : "Draw a Hexagram"}
+                        </span>
+                    </div>
+                </motion.button>
+            );
+        };
+
+        const DailyQuote = () => {
+            const quote = getTodaysQuote();
+            
+            return (
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 2, delay: 1 }}
+                    className="fixed bottom-4 left-4 right-4 pointer-events-none z-10"
+                >
+                    <div className="max-w-md mx-auto text-center bg-black bg-opacity-30 backdrop-blur-sm rounded-lg p-3">
+                        <p className="text-white text-sm italic leading-relaxed drop-shadow-lg">
+                            "{quote.text}"
+                        </p>
+                        <p className="text-gray-200 text-xs mt-1 drop-shadow-lg">
+                            — {quote.source}
+                        </p>
+                    </div>
+                </motion.div>
+            );
+        };
+
+        // Simple pages for other views
+        const Journal = ({ onBack }) => (
+            <div className="min-h-screen p-6">
+                <div className="max-w-4xl mx-auto">
+                    <div className="flex justify-between items-center mb-8">
+                        <h1 className="text-4xl font-bold text-white">Yi Journal</h1>
+                        <button onClick={onBack} className="scroll-frame">
+                            <div className="scroll-inner px-4 py-2">
+                                <span className="text-stone-700 font-medium">← Back</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div className="scroll-frame">
+                        <div className="scroll-inner text-center py-12">
+                            <p className="text-stone-600 text-lg mb-4">Journal feature available in full version</p>
+                            <p className="text-stone-500">Save hexagrams to see them here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+
+        const Explore = ({ onBack }) => (
+            <div className="min-h-screen p-6">
+                <div className="max-w-6xl mx-auto">
+                    <div className="flex justify-between items-center mb-8">
+                        <h1 className="text-4xl font-bold text-white">Hexagram Library</h1>
+                        <button onClick={onBack} className="scroll-frame">
+                            <div className="scroll-inner px-4 py-2">
+                                <span className="text-stone-700 font-medium">← Back</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {hexagrams.map(hexagram => (
+                            <div key={hexagram.id} className="scroll-frame">
+                                <div className="scroll-inner text-center p-4">
+                                    <div className="text-4xl mb-3">{hexagram.trigram_upper}{hexagram.trigram_lower}</div>
+                                    <h3 className="font-bold text-stone-700">{hexagram.name_zh}</h3>
+                                    <p className="text-sm text-stone-600">{hexagram.name_en}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        );
+
+        const Achievements = ({ onBack }) => {
+            const stats = achievementService.getStats();
+            
+            return (
+                <div className="min-h-screen p-6">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="flex justify-between items-center mb-8">
+                            <h1 className="text-4xl font-bold text-white">Achievement Gallery</h1>
+                            <button onClick={onBack} className="scroll-frame">
+                                <div className="scroll-inner px-4 py-2">
+                                    <span className="text-stone-700 font-medium">← Back</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div className="scroll-frame mb-8">
+                            <div className="scroll-inner p-6 text-center">
+                                <h2 className="text-2xl font-bold text-stone-700 mb-4">Your Progress</h2>
+                                <div className="grid grid-cols-3 gap-4">
+                                    <div>
+                                        <div className="text-2xl font-bold text-stone-700">{stats.journalEntries}</div>
+                                        <div className="text-xs text-stone-500">Journal Entries</div>
+                                    </div>
+                                    <div>
+                                        <div className="text-2xl font-bold text-stone-700">{stats.quizzesCompleted}</div>
+                                        <div className="text-xs text-stone-500">Quizzes Completed</div>
+                                    </div>
+                                    <div>
+                                        <div className="text-2xl font-bold text-stone-700">{stats.hexagramsViewed.length}</div>
+                                        <div className="text-xs text-stone-500">Hexagrams Viewed</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                            {achievements.map(achievement => (
+                                <div key={achievement.id} className={`scroll-frame ${stats.unlockedAchievements.includes(achievement.id) ? '' : 'opacity-60'}`}>
+                                    <div className="scroll-inner text-center p-4">
+                                        <div className="text-4xl mb-3">{achievement.icon}</div>
+                                        <h3 className="font-bold text-stone-700 mb-2">{achievement.name}</h3>
+                                        <p className="text-sm text-stone-600">{achievement.description}</p>
+                                        {stats.unlockedAchievements.includes(achievement.id) && (
+                                            <div className="mt-2 text-xs bg-green-100 text-green-700 px-2 py-1 rounded">Unlocked!</div>
+                                        )}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const App = () => {
+            const [currentView, setCurrentView] = useState('home');
+            const [currentHexagram, setCurrentHexagram] = useState(null);
+            const [isDrawing, setIsDrawing] = useState(false);
+            const [showSaveMessage, setShowSaveMessage] = useState(false);
+            const [selectedCategory, setSelectedCategory] = useState('study');
+            const [achievementMessage, setAchievementMessage] = useState('');
+
+            const handleDraw = async () => {
+                setIsDrawing(true);
+                setCurrentHexagram(null);
+                
+                const startTime = Date.now();
+                const hexagram = getRandomHexagram();
+                
+                const elapsed = Date.now() - startTime;
+                const remainingTime = Math.max(1000 - elapsed, 0);
+                
+                setTimeout(() => {
+                    setCurrentHexagram(hexagram);
+                    setIsDrawing(false);
+                }, remainingTime);
+            };
+
+            const handleSave = (entry) => {
+                const achievements = achievementService.trackJournal();
+                if (achievements.length > 0) {
+                    setAchievementMessage(`🏆 Achievement unlocked: ${achievements[0].replace('_', ' ')}`);
+                    setTimeout(() => setAchievementMessage(''), 4000);
+                }
+                
+                setShowSaveMessage(true);
+                setTimeout(() => setShowSaveMessage(false), 2000);
+            };
+
+            const handleQuizComplete = (quizResult) => {
+                const achievements = achievementService.trackQuiz();
+                if (achievements.length > 0) {
+                    setAchievementMessage(`🏆 Achievement unlocked: ${achievements[0].replace('_', ' ')}`);
+                    setTimeout(() => setAchievementMessage(''), 4000);
+                }
+            };
+
+            if (currentView === 'journal') {
+                return <Journal onBack={() => setCurrentView('home')} />;
+            }
+
+            if (currentView === 'explore') {
+                return <Explore onBack={() => setCurrentView('home')} />;
+            }
+
+            if (currentView === 'achievements') {
+                return <Achievements onBack={() => setCurrentView('home')} />;
+            }
+
+            return (
+                <div className="min-h-screen p-4 sm:p-6">
+                    <TaijiSpinner isSpinning={isDrawing} isOverlay={true} />
+                    
+                    <div className="max-w-screen-sm mx-auto text-center px-4">
+                        {/* Header */}
+                        <motion.div
+                            initial={{ opacity: 0, y: -20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, ease: "easeOut" }}
+                            className="mb-8 sm:mb-12"
+                        >
+                            <motion.h1 className="text-4xl sm:text-5xl font-bold text-white mb-4 drop-shadow-lg">
+                                YiGuide
+                            </motion.h1>
+                            <motion.p className="text-gray-200 text-lg mb-4 sm:mb-6">
+                                Ancient wisdom for modern life
+                            </motion.p>
+                            <motion.p className="text-gray-300 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                                Draw from the I-Ching hexagrams to receive guidance 
+                                for your studies and daily journey.
+                            </motion.p>
+                        </motion.div>
+
+                        {/* Navigation */}
+                        <motion.div className="mb-6 sm:mb-8">
+                            <div className="flex flex-wrap justify-center gap-3">
+                                <button onClick={() => setCurrentView('journal')} className="scroll-frame">
+                                    <motion.div className="scroll-inner px-4 py-2" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                                        <span className="text-stone-700 font-medium">📖 Journal</span>
+                                    </motion.div>
+                                </button>
+                                <button onClick={() => setCurrentView('explore')} className="scroll-frame">
+                                    <motion.div className="scroll-inner px-4 py-2" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                                        <span className="text-stone-700 font-medium">🗺️ Explore</span>
+                                    </motion.div>
+                                </button>
+                                <button onClick={() => setCurrentView('achievements')} className="scroll-frame">
+                                    <motion.div className="scroll-inner px-4 py-2" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                                        <span className="text-stone-700 font-medium">🏆 Achievements</span>
+                                    </motion.div>
+                                </button>
+                            </div>
+                        </motion.div>
+
+                        {/* Category Selection */}
+                        <CategorySelector 
+                            selectedCategory={selectedCategory}
+                            onCategoryChange={setSelectedCategory}
+                        />
+
+                        {/* Drawing Section */}
+                        <motion.div className="mb-8 sm:mb-12">
+                            <DrawButton onDraw={handleDraw} isDrawing={isDrawing} />
+                        </motion.div>
+
+                        {/* Hexagram Card */}
+                        <AnimatePresence mode="wait">
+                            {currentHexagram && !isDrawing && (
+                                <motion.div
+                                    key={currentHexagram.id}
+                                    initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                                    exit={{ opacity: 0, scale: 0.9, y: -10 }}
+                                    transition={{ duration: 0.6, ease: "easeOut" }}
+                                    className="w-full"
+                                >
+                                    <HexagramCard 
+                                        hexagram={currentHexagram} 
+                                        selectedCategory={selectedCategory}
+                                        onSave={handleSave} 
+                                    />
+                                    <Quiz 
+                                        hexagram={currentHexagram}
+                                        onComplete={handleQuizComplete}
+                                    />
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+
+                        {/* Messages */}
+                        <AnimatePresence>
+                            {showSaveMessage && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -20 }}
+                                    className="mt-4 text-green-400 font-medium"
+                                >
+                                    Saved to your journal ✓
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+
+                        <AnimatePresence>
+                            {achievementMessage && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -20 }}
+                                    className="mt-4 text-amber-400 font-medium text-center"
+                                >
+                                    {achievementMessage}
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+                    
+                    <DailyQuote />
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>

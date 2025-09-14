@@ -1,0 +1,847 @@
+[
+  {
+    "id": 1,
+    "name_zh": "乾",
+    "name_pinyin": "Qián",
+    "name_en": "The Creative",
+    "trigram_upper": "☰",
+    "trigram_lower": "☰",
+    "classic_text": "元亨利貞 - Great success through correctness",
+    "modern_explainer": "Pure creative energy and leadership potential. This hexagram represents the masculine principle of heaven, initiative, and dynamic action. It's about taking charge and manifesting your vision through persistent effort.",
+    "study_advice": [
+      "Take initiative in your learning - don't wait for others to guide you",
+      "Set ambitious but achievable academic goals",
+      "Lead study groups or collaborative projects",
+      "Focus on foundational knowledge that builds strong expertise"
+    ],
+    "life_advice": [
+      "Step into leadership roles with confidence",
+      "Start new projects or ventures you've been planning",
+      "Trust your creative instincts and original ideas",
+      "Maintain high ethical standards in all endeavors"
+    ],
+    "psychology_advice": [
+      "Embrace your natural leadership qualities and inner strength",
+      "Channel creative energy into positive self-development",
+      "Practice assertiveness while maintaining empathy for others",
+      "Build confidence through consistent small achievements"
+    ],
+    "entrepreneurship_advice": [
+      "Now is the time to launch that business idea you've been developing",
+      "Take calculated risks and trust your entrepreneurial instincts",
+      "Focus on building strong foundations before rapid expansion",
+      "Lead by example and inspire others with your vision"
+    ],
+    "risk": [
+      "Overconfidence leading to reckless decisions",
+      "Ignoring others' input and becoming isolated",
+      "Burnout from excessive drive and ambition"
+    ],
+    "mitigation": [
+      "Seek feedback and remain open to course corrections",
+      "Build collaborative relationships and delegate appropriately",
+      "Balance intense work periods with adequate rest and reflection"
+    ],
+    "quiz": {
+      "question": "The Creative hexagram represents pure yang energy. How can you apply this creative force in your current situation while avoiding the trap of overconfidence?",
+      "type": "open",
+      "reference_answer": "Apply creative energy through structured planning, seek input from trusted advisors, set realistic milestones, and balance action with reflection. Channel the yang energy into productive initiatives while remaining open to feedback and course corrections."
+    }
+  },
+  {
+    "id": 2,
+    "name_zh": "坤",
+    "name_pinyin": "Kūn",
+    "name_en": "The Receptive",
+    "trigram_upper": "☷",
+    "trigram_lower": "☷",
+    "classic_text": "元亨，利牝馬之貞 - Great success through gentle persistence",
+    "modern_explainer": "Pure receptive energy and nurturing wisdom. This hexagram represents the feminine principle of earth, patience, and supportive action. It's about creating space for growth and responding wisely to circumstances.",
+    "study_advice": [
+      "Practice active listening in classes and discussions",
+      "Create supportive study environments for yourself and others",
+      "Focus on understanding rather than just memorizing",
+      "Be patient with your learning process and trust gradual progress"
+    ],
+    "life_advice": [
+      "Cultivate patience and let situations develop naturally",
+      "Support others' growth and success generously",
+      "Trust your intuitive understanding of people and situations",
+      "Build strong foundations before expanding or advancing"
+    ],
+    "psychology_advice": [
+      "Develop emotional intelligence and empathy for deeper connections",
+      "Practice mindfulness and present-moment awareness",
+      "Trust your intuitive insights about people and situations",
+      "Cultivate inner peace through acceptance and patience"
+    ],
+    "entrepreneurship_advice": [
+      "Focus on building strong customer relationships and loyalty",
+      "Listen carefully to market needs before developing solutions",
+      "Create supportive team environments that foster collaboration",
+      "Be patient with business growth and trust the process"
+    ],
+    "risk": [
+      "Becoming too passive and missing opportunities",
+      "Allowing others to take advantage of your supportive nature",
+      "Avoiding necessary confrontation or difficult decisions"
+    ],
+    "mitigation": [
+      "Set clear boundaries while maintaining your supportive nature",
+      "Recognize when action is needed and step forward confidently",
+      "Balance giving to others with taking care of your own needs"
+    ],
+    "quiz": {
+      "question": "What is the key principle of The Receptive hexagram?",
+      "type": "multiple_choice",
+      "options": [
+        "Aggressive action and dominance",
+        "Patient receptivity and supportive action", 
+        "Avoiding all responsibility",
+        "Competing with others constantly"
+      ],
+      "correct_answer": 1,
+      "reference_answer": "The Receptive represents patient receptivity and supportive action. It teaches us the power of yin energy - being open, nurturing, and responsive to circumstances while maintaining inner strength and wisdom."
+    }
+  },
+  {
+    "id": 3,
+    "name_zh": "屯",
+    "name_pinyin": "Zhūn",
+    "name_en": "Difficulty at the Beginning",
+    "trigram_upper": "☵",
+    "trigram_lower": "☳",
+    "classic_text": "元亨利貞，勿用有攸往 - Success through perseverance, avoid hasty action",
+    "modern_explainer": "Initial challenges that contain the seeds of future success. Like a plant pushing through hard soil, this hexagram represents the struggle of new beginnings. Patience and persistence are required to overcome early obstacles.",
+    "study_advice": [
+      "Expect initial difficulty when learning new subjects",
+      "Break complex topics into smaller, manageable pieces",
+      "Seek help from teachers or tutors during challenging phases",
+      "Celebrate small victories and progress milestones"
+    ],
+    "life_advice": [
+      "Persist through initial setbacks in new ventures",
+      "Build support systems before facing major challenges",
+      "Focus on learning from difficulties rather than avoiding them",
+      "Maintain long-term vision while handling immediate problems"
+    ],
+    "risk": [
+      "Giving up too early when facing obstacles",
+      "Becoming overwhelmed by the scope of challenges",
+      "Rushing into action without proper preparation"
+    ],
+    "mitigation": [
+      "Set realistic timelines and expectations for new endeavors",
+      "Create step-by-step plans to navigate complex challenges",
+      "Build a network of mentors and supporters before you need them"
+    ]
+  },
+  {
+    "id": 4,
+    "name_zh": "蒙",
+    "name_pinyin": "Méng",
+    "name_en": "Youthful Folly",
+    "trigram_upper": "☶",
+    "trigram_lower": "☵",
+    "classic_text": "亨，匪我求童蒙，童蒙求我 - Success comes when the student seeks the teacher",
+    "modern_explainer": "The importance of learning with humility and seeking proper guidance. This hexagram represents the beginner's mind and the relationship between teacher and student. True learning requires acknowledging what you don't know.",
+    "study_advice": [
+      "Embrace your beginner status and ask questions freely",
+      "Seek out knowledgeable mentors and teachers",
+      "Practice intellectual humility and admit when you don't understand",
+      "Focus on building strong fundamentals before advanced topics"
+    ],
+    "life_advice": [
+      "Approach new situations with curiosity rather than assumptions",
+      "Invest in learning from those more experienced than you",
+      "Admit mistakes quickly and learn from them",
+      "Maintain beginner's mind even as you gain expertise"
+    ],
+    "risk": [
+      "Pretending to know more than you actually do",
+      "Avoiding learning opportunities due to pride",
+      "Choosing poor mentors or unreliable sources of guidance"
+    ],
+    "mitigation": [
+      "Regularly assess and acknowledge your knowledge gaps",
+      "Research and verify the credibility of your teachers and sources",
+      "Create safe spaces where you can make mistakes and learn"
+    ]
+  },
+  {
+    "id": 5,
+    "name_zh": "需",
+    "name_pinyin": "Xū",
+    "name_en": "Waiting",
+    "trigram_upper": "☵",
+    "trigram_lower": "☰",
+    "classic_text": "有孚，光亨，貞吉 - Sincere waiting brings enlightenment and success",
+    "modern_explainer": "Strategic patience and preparation while waiting for the right moment. This hexagram teaches that some things cannot be rushed and that waiting periods can be used productively for preparation and strengthening.",
+    "study_advice": [
+      "Use waiting periods to review and consolidate knowledge",
+      "Prepare thoroughly for upcoming exams or presentations",
+      "Don't rush through material - allow time for deep understanding",
+      "Practice patience with your learning timeline and progress"
+    ],
+    "life_advice": [
+      "Use waiting periods as opportunities for preparation and growth",
+      "Trust that the right opportunities will come at the right time",
+      "Maintain your energy and readiness while being patient",
+      "Focus on what you can control while waiting for external changes"
+    ],
+    "risk": [
+      "Becoming passive and missing opportunities that do arise",
+      "Losing motivation during extended waiting periods",
+      "Failing to prepare adequately while waiting"
+    ],
+    "mitigation": [
+      "Set specific preparation goals during waiting periods",
+      "Stay alert for opportunities while maintaining patience",
+      "Use waiting time for skill development and relationship building"
+    ]
+  },
+  {
+  
+  "id": 6,
+    "name_zh": "訟",
+    "name_pinyin": "Sòng",
+    "name_en": "Conflict",
+    "trigram_upper": "☰",
+    "trigram_lower": "☵",
+    "classic_text": "有孚，窒惕，中吉 - Sincerity with caution brings moderate success",
+    "modern_explainer": "The nature of conflict and the importance of wise resolution. This hexagram represents disputes, legal matters, and the tension between opposing forces. It counsels careful consideration before engaging in conflict.",
+    "study_advice": [
+      "Address academic conflicts or disagreements diplomatically",
+      "Seek mediation when facing disputes with classmates or teachers",
+      "Research all sides of controversial topics thoroughly",
+      "Practice debate skills to argue constructively rather than destructively"
+    ],
+    "life_advice": [
+      "Choose your battles wisely - not every conflict is worth engaging",
+      "Seek win-win solutions rather than trying to dominate others",
+      "Get proper advice before entering legal or formal disputes",
+      "Maintain integrity and honesty even during conflicts"
+    ],
+    "risk": [
+      "Escalating minor disagreements into major conflicts",
+      "Letting pride prevent reasonable compromise",
+      "Engaging in conflicts without proper preparation or support"
+    ],
+    "mitigation": [
+      "Practice de-escalation techniques and active listening",
+      "Seek neutral third parties to help mediate disputes",
+      "Focus on underlying interests rather than stated positions"
+    ]
+  },
+  {
+    "id": 7,
+    "name_zh": "師",
+    "name_pinyin": "Shī",
+    "name_en": "The Army",
+    "trigram_upper": "☷",
+    "trigram_lower": "☵",
+    "classic_text": "貞，丈人吉，無咎 - Correctness under experienced leadership brings success",
+    "modern_explainer": "Organized effort, discipline, and collective action under wise leadership. This hexagram represents the power of coordinated group effort and the importance of strong, ethical leadership in achieving difficult goals.",
+    "study_advice": [
+      "Organize study groups with clear roles and responsibilities",
+      "Develop disciplined study habits and stick to schedules",
+      "Take leadership roles in group projects when appropriate",
+      "Learn to coordinate efforts with classmates effectively"
+    ],
+    "life_advice": [
+      "Build and lead effective teams for important projects",
+      "Develop personal discipline and systematic approaches",
+      "Take responsibility for group outcomes when in leadership roles",
+      "Balance individual achievement with collective success"
+    ],
+    "risk": [
+      "Becoming too controlling or micromanaging team members",
+      "Losing sight of individual needs while focusing on group goals",
+      "Taking on leadership responsibilities without adequate preparation"
+    ],
+    "mitigation": [
+      "Develop collaborative leadership skills and emotional intelligence",
+      "Ensure fair distribution of work and recognition within teams",
+      "Invest time in understanding and developing your team members"
+    ]
+  },
+  {
+    "id": 8,
+    "name_zh": "比",
+    "name_pinyin": "Bǐ",
+    "name_en": "Holding Together",
+    "trigram_upper": "☵",
+    "trigram_lower": "☷",
+    "classic_text": "吉，原筮，元永貞，無咎 - Good fortune through unity and lasting correctness",
+    "modern_explainer": "Unity, alliance, and mutual support among equals. This hexagram emphasizes the strength that comes from genuine cooperation and the importance of choosing the right people to align with in life and work.",
+    "study_advice": [
+      "Form study partnerships with committed, like-minded students",
+      "Share knowledge and resources generously with study partners",
+      "Seek out academic communities and professional associations",
+      "Build long-term relationships with mentors and peers"
+    ],
+    "life_advice": [
+      "Cultivate genuine friendships and professional alliances",
+      "Offer support to others before asking for help yourself",
+      "Choose associates who share your values and work ethic",
+      "Invest time in maintaining important relationships"
+    ],
+    "risk": [
+      "Aligning with people who don't share your values or commitment",
+      "Becoming too dependent on others for motivation or direction",
+      "Neglecting individual development while focusing on relationships"
+    ],
+    "mitigation": [
+      "Carefully evaluate potential partners and allies before committing",
+      "Maintain your individual identity and goals within partnerships",
+      "Regularly assess whether relationships are mutually beneficial"
+    ]
+  },
+  {
+    "id": 9,
+    "name_zh": "小畜",
+    "name_pinyin": "Xiǎo Chù",
+    "name_en": "The Taming Power of the Small",
+    "trigram_upper": "☴",
+    "trigram_lower": "☰",
+    "classic_text": "亨，密雲不雨 - Success through gentle persistence, like clouds gathering",
+    "modern_explainer": "Gentle but persistent influence and the power of small, consistent actions. This hexagram teaches that sometimes subtle, sustained effort is more effective than dramatic gestures or force.",
+    "study_advice": [
+      "Make small, consistent study efforts rather than cramming",
+      "Focus on gradual improvement rather than dramatic breakthroughs",
+      "Use gentle persistence when learning difficult concepts",
+      "Build knowledge incrementally through regular practice"
+    ],
+    "life_advice": [
+      "Influence others through consistent example rather than force",
+      "Make small improvements continuously rather than waiting for major changes",
+      "Be patient with long-term goals while maintaining daily progress",
+      "Use gentle persuasion and diplomacy in relationships"
+    ],
+    "risk": [
+      "Underestimating the power of small actions and becoming impatient",
+      "Giving up when dramatic results don't appear quickly",
+      "Being too gentle when firm action is actually needed"
+    ],
+    "mitigation": [
+      "Track small improvements to maintain motivation",
+      "Set intermediate milestones to measure gradual progress",
+      "Recognize when situations require more direct or forceful action"
+    ]
+  },
+  {
+    "id": 10,
+    "name_zh": "履",
+    "name_pinyin": "Lǚ",
+    "name_en": "Treading",
+    "trigram_upper": "☰",
+    "trigram_lower": "☱",
+    "classic_text": "履虎尾，不咥人，亨 - Treading on the tiger's tail without being bitten brings success",
+    "modern_explainer": "Careful conduct in dangerous or delicate situations. This hexagram represents the importance of proper behavior, respect for authority, and navigating challenging circumstances with wisdom and caution.",
+    "study_advice": [
+      "Show proper respect to teachers and academic authorities",
+      "Navigate academic politics and relationships carefully",
+      "Maintain high ethical standards even under pressure",
+      "Be diplomatic when challenging established ideas or methods"
+    ],
+    "life_advice": [
+      "Conduct yourself with integrity in all situations",
+      "Show appropriate respect while maintaining your dignity",
+      "Navigate power dynamics carefully and wisely",
+      "Take calculated risks with proper preparation and respect"
+    ],
+    "risk": [
+      "Being too cautious and missing important opportunities",
+      "Showing disrespect to authority figures or established systems",
+      "Compromising your values to avoid conflict or gain advantage"
+    ],
+    "mitigation": [
+      "Balance respect for authority with appropriate assertiveness",
+      "Maintain your ethical standards while being diplomatically flexible",
+      "Assess risks carefully but don't let fear prevent necessary action"
+    ]
+  },
+
+  {
+    "id": 11,
+    "name_zh": "泰",
+    "name_pinyin": "Tài",
+    "name_en": "Peace",
+    "trigram_upper": "☷",
+    "trigram_lower": "☰",
+    "classic_text": "小往大來，吉亨 - The small departs, the great approaches with good fortune",
+    "modern_explainer": "Harmony, prosperity, and the natural flow between heaven and earth. This hexagram represents periods of peace, success, and mutual understanding where everything works in harmony.",
+    "study_advice": [
+      "Enjoy periods of academic success while preparing for future challenges",
+      "Share your knowledge and success with others generously",
+      "Use successful periods to build stronger foundations",
+      "Maintain humility and continue learning even when things go well"
+    ],
+    "life_advice": [
+      "Appreciate and make the most of peaceful, prosperous times",
+      "Use success as a platform to help others and give back",
+      "Prepare for future challenges during times of stability",
+      "Maintain balance and avoid complacency during good times"
+    ],
+    "risk": [
+      "Becoming complacent and unprepared for future challenges",
+      "Taking success for granted and losing motivation",
+      "Neglecting relationships or responsibilities during prosperous times"
+    ],
+    "mitigation": [
+      "Continue setting new goals and challenges during successful periods",
+      "Use prosperity to build reserves and strengthen foundations",
+      "Stay connected with others and maintain supportive relationships"
+    ]
+  },
+  {
+    "id": 12,
+    "name_zh": "否",
+    "name_pinyin": "Pǐ",
+    "name_en": "Standstill",
+    "trigram_upper": "☰",
+    "trigram_lower": "☷",
+    "classic_text": "否之匪人，不利君子貞 - Standstill caused by inferior people, unfavorable for the noble person",
+    "modern_explainer": "Stagnation, blockage, and the temporary separation of heaven and earth. This hexagram represents difficult periods when progress seems impossible and communication breaks down.",
+    "study_advice": [
+      "Persist through periods of academic difficulty and apparent stagnation",
+      "Focus on internal development when external progress is blocked",
+      "Maintain your standards even when others around you compromise",
+      "Use difficult periods to strengthen your character and resolve"
+    ],
+    "life_advice": [
+      "Maintain your integrity during difficult or corrupt times",
+      "Focus on personal development when external progress is blocked",
+      "Avoid compromising your values to fit in or get ahead",
+      "Wait patiently for better times while staying prepared"
+    ],
+    "risk": [
+      "Becoming bitter or cynical during prolonged difficult periods",
+      "Compromising your values to make progress or fit in",
+      "Giving up hope and stopping all effort during stagnant times"
+    ],
+    "mitigation": [
+      "Focus on aspects of life and growth that you can control",
+      "Maintain connections with like-minded, principled people",
+      "Use difficult times as opportunities for inner strengthening"
+    ]
+  },
+  {
+    "id": 13,
+    "name_zh": "同人",
+    "name_pinyin": "Tóng Rén",
+    "name_en": "Fellowship with Men",
+    "trigram_upper": "☰",
+    "trigram_lower": "☲",
+    "classic_text": "同人於野，亨 - Fellowship in the open country brings success",
+    "modern_explainer": "Universal brotherhood, cooperation, and working together for common goals. This hexagram emphasizes the importance of building alliances and working with others based on shared principles and mutual respect.",
+    "study_advice": [
+      "Build study communities based on shared academic goals",
+      "Collaborate openly and honestly with classmates",
+      "Seek diverse perspectives to broaden your understanding",
+      "Contribute to the academic community beyond your immediate needs"
+    ],
+    "life_advice": [
+      "Build relationships based on shared values and common goals",
+      "Work for causes larger than your personal interests",
+      "Practice inclusivity and openness in your communities",
+      "Balance personal ambition with collective benefit"
+    ],
+    "risk": [
+      "Forming exclusive groups that exclude or harm others",
+      "Losing individual identity in group dynamics",
+      "Choosing fellowship based on convenience rather than principles"
+    ],
+    "mitigation": [
+      "Ensure your groups and alliances are based on positive principles",
+      "Maintain your individual integrity within group settings",
+      "Actively work to include and benefit those outside your immediate circle"
+    ]
+  },
+  {
+    "id": 14,
+    "name_zh": "大有",
+    "name_pinyin": "Dà Yǒu",
+    "name_en": "Possession in Great Measure",
+    "trigram_upper": "☲",
+    "trigram_lower": "☰",
+    "classic_text": "元亨 - Great success and abundance",
+    "modern_explainer": "Great abundance, success, and the responsibility that comes with having much. This hexagram represents periods of great achievement and the importance of using success wisely and generously.",
+    "study_advice": [
+      "Use your academic achievements to help and inspire others",
+      "Take on greater responsibilities as your knowledge grows",
+      "Share your resources and knowledge generously with classmates",
+      "Set higher goals and challenges as you achieve success"
+    ],
+    "life_advice": [
+      "Use your success and resources to benefit others and society",
+      "Take on leadership roles and greater responsibilities",
+      "Remain humble and generous despite your achievements",
+      "Continue growing and challenging yourself even after major successes"
+    ],
+    "risk": [
+      "Becoming arrogant or selfish due to success and abundance",
+      "Losing motivation after achieving major goals",
+      "Attracting people who only want to benefit from your success"
+    ],
+    "mitigation": [
+      "Regularly engage in service and giving to maintain perspective",
+      "Continue setting meaningful challenges and goals for growth",
+      "Surround yourself with people who knew you before your success"
+    ]
+  },
+  {
+    "id": 15,
+    "name_zh": "謙",
+    "name_pinyin": "Qiān",
+    "name_en": "Modesty",
+    "trigram_upper": "☷",
+    "trigram_lower": "☶",
+    "classic_text": "亨，君子有終 - Success, the noble person achieves completion",
+    "modern_explainer": "Humility, modesty, and the power of understated excellence. This hexagram teaches that true greatness often comes through humble service and that modesty attracts support and creates lasting success.",
+    "study_advice": [
+      "Approach learning with humility regardless of your current level",
+      "Help classmates without expecting recognition or reward",
+      "Acknowledge the contributions of teachers and mentors",
+      "Focus on genuine understanding rather than appearing smart"
+    ],
+    "life_advice": [
+      "Practice genuine humility while maintaining confidence in your abilities",
+      "Serve others and contribute without seeking recognition",
+      "Listen more than you speak and learn from everyone",
+      "Let your actions speak louder than your words"
+    ],
+    "risk": [
+      "Being so modest that you fail to advocate for yourself appropriately",
+      "Allowing others to take credit for your work or ideas",
+      "Undervaluing your own contributions and abilities"
+    ],
+    "mitigation": [
+      "Balance humility with appropriate self-advocacy when necessary",
+      "Document your contributions while maintaining a modest demeanor",
+      "Recognize that appropriate confidence is different from arrogance"
+    ]
+  },
+  {
+
+    "id": 16,
+    "name_zh": "豫",
+    "name_pinyin": "Yù",
+    "name_en": "Enthusiasm",
+    "trigram_upper": "☳",
+    "trigram_lower": "☷",
+    "classic_text": "利建侯行師 - Favorable for establishing leaders and mobilizing forces",
+    "modern_explainer": "Enthusiasm, inspiration, and the power of positive energy to mobilize others. This hexagram represents the importance of genuine enthusiasm in achieving goals and inspiring collective action.",
+    "study_advice": [
+      "Cultivate genuine enthusiasm for your subjects and learning",
+      "Inspire and motivate study groups through your positive energy",
+      "Find ways to make learning enjoyable and engaging",
+      "Use your enthusiasm to overcome academic challenges"
+    ],
+    "life_advice": [
+      "Approach projects and relationships with genuine enthusiasm",
+      "Inspire others through your positive energy and vision",
+      "Find work and activities that naturally energize you",
+      "Use enthusiasm strategically to build momentum for important goals"
+    ],
+    "risk": [
+      "Letting enthusiasm lead to overcommitment or unrealistic expectations",
+      "Burning out from unsustainable levels of excitement",
+      "Inspiring others toward goals that aren't well thought out"
+    ],
+    "mitigation": [
+      "Balance enthusiasm with realistic planning and assessment",
+      "Pace yourself to maintain sustainable energy levels",
+      "Ensure your enthusiastic goals are grounded in practical considerations"
+    ]
+  },
+  {
+    "id": 17,
+    "name_zh": "隨",
+    "name_pinyin": "Suí",
+    "name_en": "Following",
+    "trigram_upper": "☱",
+    "trigram_lower": "☳",
+    "classic_text": "元亨利貞，無咎 - Great success through correct following",
+    "modern_explainer": "The wisdom of following worthy leaders and adapting to changing circumstances. This hexagram teaches when to lead and when to follow, and how to choose worthy guides and mentors.",
+    "study_advice": [
+      "Choose mentors and teachers whose expertise and character you respect",
+      "Be willing to follow proven methods before trying to innovate",
+      "Adapt your study methods based on what works for different subjects",
+      "Learn from successful students and model their effective practices"
+    ],
+    "life_advice": [
+      "Choose leaders and mentors who embody the qualities you want to develop",
+      "Be flexible and adapt to changing circumstances and opportunities",
+      "Follow proven paths while maintaining your individual judgment",
+      "Know when to lead and when to follow in different situations"
+    ],
+    "risk": [
+      "Following leaders or trends without using your own judgment",
+      "Becoming too dependent on others for direction and decisions",
+      "Adapting so much that you lose your core identity and values"
+    ],
+    "mitigation": [
+      "Maintain your critical thinking while being open to guidance",
+      "Choose mentors and leaders based on character as well as competence",
+      "Regularly assess whether the path you're following aligns with your values"
+    ]
+  },
+  {
+    "id": 18,
+    "name_zh": "蠱",
+    "name_pinyin": "Gǔ",
+    "name_en": "Work on What Has Been Spoiled",
+    "trigram_upper": "☶",
+    "trigram_lower": "☴",
+    "classic_text": "元亨，利涉大川 - Great success, favorable for crossing great waters",
+    "modern_explainer": "Repair, renewal, and the work of fixing what has been damaged or corrupted. This hexagram represents the opportunity and responsibility to restore, improve, and heal broken systems or relationships.",
+    "study_advice": [
+      "Address gaps in your foundational knowledge before advancing",
+      "Help repair and improve academic programs or study groups",
+      "Take responsibility for fixing mistakes in your work",
+      "Work to improve academic environments and relationships"
+    ],
+    "life_advice": [
+      "Take on the work of repairing and improving broken systems",
+      "Address problems in relationships and organizations constructively",
+      "Take responsibility for fixing mistakes and damage you've caused",
+      "See challenges as opportunities for meaningful improvement"
+    ],
+    "risk": [
+      "Taking on too much responsibility for problems you didn't create",
+      "Becoming overwhelmed by the scope of repair work needed",
+      "Trying to fix things that others need to repair themselves"
+    ],
+    "mitigation": [
+      "Focus on problems where you have genuine influence and responsibility",
+      "Work systematically and patiently on complex repair projects",
+      "Encourage others to take responsibility for their own repair work"
+    ]
+  },
+  {
+    "id": 19,
+    "name_zh": "臨",
+    "name_pinyin": "Lín",
+    "name_en": "Approach",
+    "trigram_upper": "☷",
+    "trigram_lower": "☱",
+    "classic_text": "元亨利貞，至於八月有凶 - Great success through correctness, but beware of the eighth month",
+    "modern_explainer": "The approach of opportunity, leadership, and the need for timely action. This hexagram represents favorable conditions for advancement while warning about the temporary nature of opportunities.",
+    "study_advice": [
+      "Seize academic opportunities when they present themselves",
+      "Take leadership roles in student organizations or projects",
+      "Approach new subjects and challenges with confidence",
+      "Be aware that favorable conditions for learning may be temporary"
+    ],
+    "life_advice": [
+      "Step forward confidently when opportunities for leadership arise",
+      "Approach new relationships and ventures with openness",
+      "Take advantage of favorable conditions while they last",
+      "Prepare for changes and challenges even during good times"
+    ],
+    "risk": [
+      "Missing opportunities by being too cautious or unprepared",
+      "Assuming favorable conditions will last indefinitely",
+      "Approaching opportunities without adequate preparation"
+    ],
+    "mitigation": [
+      "Stay prepared and alert for opportunities even during quiet periods",
+      "Make the most of favorable conditions while building for the future",
+      "Develop skills and relationships before you need them"
+    ]
+  },
+  {
+    "id": 20,
+    "name_zh": "觀",
+    "name_pinyin": "Guān",
+    "name_en": "Contemplation",
+    "trigram_upper": "☴",
+    "trigram_lower": "☷",
+    "classic_text": "盥而不薦，有孚顒若 - Ablution but not yet the offering, having sincerity and reverence",
+    "modern_explainer": "Observation, reflection, and the power of example. This hexagram emphasizes the importance of careful observation, deep reflection, and leading by example rather than force.",
+    "study_advice": [
+      "Take time for reflection and contemplation in your learning process",
+      "Observe successful students and teachers to learn from their methods",
+      "Step back periodically to see the bigger picture of your education",
+      "Lead by example in your academic community"
+    ],
+    "life_advice": [
+      "Practice regular reflection and self-examination",
+      "Observe situations carefully before taking action",
+      "Lead by example rather than trying to force change in others",
+      "Take time to understand the deeper patterns in your life"
+    ],
+    "risk": [
+      "Becoming too passive and failing to take necessary action",
+      "Over-analyzing situations instead of making decisions",
+      "Becoming isolated through too much solitary reflection"
+    ],
+    "mitigation": [
+      "Balance contemplation with appropriate action and engagement",
+      "Set specific times for reflection rather than constant analysis",
+      "Share your insights and observations with others constructively"
+    ]
+  },
+  {
+
+    "id": 21,
+    "name_zh": "噬嗑",
+    "name_pinyin": "Shì Kè",
+    "name_en": "Biting Through",
+    "trigram_upper": "☲",
+    "trigram_lower": "☳",
+    "classic_text": "亨，利用獄 - Success, favorable for legal proceedings",
+    "modern_explainer": "Breaking through obstacles, decisive action, and the need to address problems directly. This hexagram represents situations where gentle approaches have failed and firm, decisive action is required.",
+    "study_advice": [
+      "Address academic problems directly rather than avoiding them",
+      "Take decisive action when study methods aren't working",
+      "Confront difficult subjects head-on rather than procrastinating",
+      "Seek help immediately when facing serious academic challenges"
+    ],
+    "life_advice": [
+      "Address problems and obstacles directly and decisively",
+      "Take firm action when gentle approaches have failed",
+      "Don't let small problems grow into major crises",
+      "Be willing to make difficult but necessary decisions"
+    ],
+    "risk": [
+      "Being too harsh or aggressive when addressing problems",
+      "Acting decisively without adequate information or preparation",
+      "Damaging relationships through overly forceful approaches"
+    ],
+    "mitigation": [
+      "Ensure your decisive action is proportionate to the problem",
+      "Gather adequate information before taking strong action",
+      "Combine firmness with fairness and respect for others"
+    ]
+  },
+  {
+    "id": 22,
+    "name_zh": "賁",
+    "name_pinyin": "Bì",
+    "name_en": "Grace",
+    "trigram_upper": "☶",
+    "trigram_lower": "☲",
+    "classic_text": "亨，小利有攸往 - Success, small advantage in having somewhere to go",
+    "modern_explainer": "Beauty, refinement, and the importance of form and presentation. This hexagram teaches that while substance is most important, proper presentation and aesthetic consideration enhance effectiveness.",
+    "study_advice": [
+      "Present your academic work clearly and attractively",
+      "Develop good communication and presentation skills",
+      "Appreciate the beauty and elegance in your subjects",
+      "Balance substance with good form in all your work"
+    ],
+    "life_advice": [
+      "Pay attention to how you present yourself and your work",
+      "Appreciate and cultivate beauty in your environment and relationships",
+      "Develop your aesthetic sense and creative expression",
+      "Remember that good presentation enhances but doesn't replace substance"
+    ],
+    "risk": [
+      "Focusing too much on appearance at the expense of substance",
+      "Becoming superficial or overly concerned with image",
+      "Neglecting practical matters while pursuing aesthetic perfection"
+    ],
+    "mitigation": [
+      "Always ensure substance comes before style in your priorities",
+      "Use aesthetic considerations to enhance rather than replace content",
+      "Maintain authenticity while developing your presentation skills"
+    ]
+  },
+  {
+    "id": 23,
+    "name_zh": "剝",
+    "name_pinyin": "Bō",
+    "name_en": "Splitting Apart",
+    "trigram_upper": "☶",
+    "trigram_lower": "☷",
+    "classic_text": "不利有攸往 - Not favorable to have anywhere to go",
+    "modern_explainer": "Decline, erosion, and the natural cycle of breakdown before renewal. This hexagram represents difficult periods when things fall apart and the wisdom of yielding gracefully to natural cycles.",
+    "study_advice": [
+      "Accept that some academic setbacks are part of the learning process",
+      "Don't force progress when you need time to rest and recover",
+      "Use periods of difficulty to reassess and rebuild your approach",
+      "Maintain your core values even when external structures fail"
+    ],
+    "life_advice": [
+      "Accept natural cycles of decline and renewal in life",
+      "Don't waste energy fighting inevitable changes",
+      "Use breakdown periods as opportunities for renewal and growth",
+      "Maintain your integrity even when systems around you fail"
+    ],
+    "risk": [
+      "Becoming passive and giving up when action might still help",
+      "Losing hope and becoming cynical during difficult periods",
+      "Failing to prepare for renewal during breakdown phases"
+    ],
+    "mitigation": [
+      "Distinguish between situations requiring acceptance and those needing action",
+      "Maintain hope and vision for future renewal during difficult times",
+      "Use breakdown periods to strengthen your foundation for rebuilding"
+    ]
+  },
+  {
+    "id": 24,
+    "name_zh": "復",
+    "name_pinyin": "Fù",
+    "name_en": "Return",
+    "trigram_upper": "☷",
+    "trigram_lower": "☳",
+    "classic_text": "亨，出入無疾 - Success, going out and coming in without error",
+    "modern_explainer": "Return, renewal, and the natural cycle of regeneration after decline. This hexagram represents the turning point from difficulty to improvement and the importance of new beginnings.",
+    "study_advice": [
+      "Embrace fresh starts and new approaches to learning",
+      "Return to fundamentals when advanced methods aren't working",
+      "Celebrate small signs of improvement after difficult periods",
+      "Use renewed energy wisely and don't overextend immediately"
+    ],
+    "life_advice": [
+      "Welcome opportunities for fresh starts and new beginnings",
+      "Return to your core values and principles during renewal periods",
+      "Start small and build gradually when recovering from setbacks",
+      "Recognize and appreciate the natural cycles of life"
+    ],
+    "risk": [
+      "Rushing too quickly and repeating past mistakes",
+      "Failing to learn from the previous cycle of difficulty",
+      "Overcommitting during the early stages of recovery"
+    ],
+    "mitigation": [
+      "Take time to reflect on lessons learned before moving forward",
+      "Build gradually and sustainably during renewal periods",
+      "Maintain awareness of the cyclical nature of growth and challenge"
+    ]
+  },
+  {
+    "id": 25,
+    "name_zh": "無妄",
+    "name_pinyin": "Wú Wàng",
+    "name_en": "Innocence",
+    "trigram_upper": "☰",
+    "trigram_lower": "☳",
+    "classic_text": "元亨利貞，其匪正有眚，不利有攸往 - Great success through correctness, but if not righteous there will be misfortune",
+    "modern_explainer": "Natural spontaneity, authenticity, and acting from pure motives. This hexagram represents the power of genuine, unforced action and the importance of maintaining natural integrity.",
+    "study_advice": [
+      "Approach learning with genuine curiosity rather than just for grades",
+      "Be authentic in your academic relationships and collaborations",
+      "Trust your natural learning instincts while remaining open to guidance",
+      "Avoid artificial or forced approaches to studying"
+    ],
+    "life_advice": [
+      "Act from genuine motives rather than trying to manipulate outcomes",
+      "Maintain your natural authenticity in all relationships",
+      "Trust your instincts while remaining open to wisdom",
+      "Avoid forced or artificial approaches to achieving your goals"
+    ],
+    "risk": [
+      "Being naive or unprepared in complex situations",
+      "Failing to adapt when natural approaches aren't sufficient",
+      "Ignoring practical considerations in favor of idealistic approaches"
+    ],
+    "mitigation": [
+      "Balance natural authenticity with practical wisdom and preparation",
+      "Learn to recognize when situations require more sophisticated approaches",
+      "Maintain your genuine nature while developing necessary skills"
+    ]
+  }
+]
